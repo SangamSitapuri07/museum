@@ -6903,3 +6903,776 @@ button:disabled {
     height: 24px;
   }
 }
+
+/* Slightly strengthen typography after the landing page without changing the museum's visual language. */
+.gallery-app .gallery-brand b,
+.shared-map-app .shared-map-brand b,
+.model-library-app .gallery-brand b {
+  font-size: 11px;
+  font-weight: 700;
+}
+.gallery-app .gallery-brand small,
+.shared-map-app .shared-map-brand small,
+.model-library-app .gallery-brand small {
+  font-size: 8px;
+  font-weight: 600;
+}
+.gallery-app .gallery-topbar-center,
+.shared-map-app .shared-map-title {
+  font-size: 9px;
+  font-weight: 700;
+}
+.gallery-app .gallery-search input {
+  font-size: 11px;
+  font-weight: 500;
+}
+.gallery-app .gallery-search kbd {
+  font-size: 9px;
+  font-weight: 600;
+}
+.gallery-app .switch-3d {
+  font-size: 9px;
+  font-weight: 800;
+}
+.gallery-app .sidebar-label {
+  font-size: 9px;
+}
+.gallery-app .nav-item {
+  font-size: 11px;
+  font-weight: 500;
+}
+.gallery-app .nav-item small {
+  font-size: 9px;
+  font-weight: 600;
+}
+.gallery-app .sidebar-label-small,
+.gallery-app .sidebar-version {
+  font-size: 8px;
+  font-weight: 600;
+}
+.gallery-app .sidebar-citation p {
+  font-size: 11px;
+  font-weight: 500;
+}
+.gallery-app .sidebar-back {
+  font-size: 9px;
+  font-weight: 700;
+}
+.gallery-app .content-breadcrumb {
+  font-size: 8px;
+  font-weight: 700;
+}
+.gallery-app .hero-image-caption,
+.gallery-app .hero-archive-mark small {
+  font-size: 8px;
+  font-weight: 700;
+}
+.gallery-app .gallery-hero-copy .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+}
+.gallery-app .gallery-hero-copy > p:not(.eyebrow) {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.58;
+}
+.gallery-app .text-link {
+  font-size: 9px;
+  font-weight: 800;
+}
+.gallery-app .hero-metrics span {
+  font-size: 7px;
+  font-weight: 600;
+}
+.gallery-app .section-heading h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.gallery-app .image-card-index,
+.gallery-app .placeholder-word {
+  font-size: 7px;
+  font-weight: 700;
+}
+.gallery-app .image-hover b {
+  font-size: 9px;
+  font-weight: 700;
+}
+.gallery-app .image-card-info h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.gallery-app .image-card-compact .image-card-info h3 {
+  font-size: 15px;
+  font-weight: 500;
+}
+.gallery-app .image-material {
+  font-size: 9px;
+  font-weight: 600;
+}
+.gallery-app .image-description {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.gallery-app .image-card-meta {
+  font-size: 8px;
+  font-weight: 500;
+}
+.gallery-app .collection-tile h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.gallery-app .collection-tile p,
+.gallery-app .research-note p:last-child {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.gallery-app .tile-open,
+.gallery-app .tile-image-label,
+.gallery-app .research-note-index {
+  font-size: 8px;
+  font-weight: 700;
+}
+.gallery-app .section-hero-heading .eyebrow {
+  font-size: 8px;
+}
+.gallery-app .section-hero-heading h1 {
+  font-size: 32px;
+  font-weight: 500;
+}
+.gallery-app .section-hero-heading p:last-child,
+.gallery-app .section-accuracy-note {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.gallery-app .art-tabs button,
+.gallery-app .empty-search button {
+  font-size: 9px;
+  font-weight: 600;
+}
+.gallery-app .search-results-heading > p:last-child,
+.gallery-app .empty-search p,
+.gallery-app .timeline-intro > p {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.gallery-app .gallery-footer,
+.gallery-app .gallery-footer button {
+  font-size: 8px;
+  font-weight: 700;
+}
+.gallery-app .timeline-year {
+  font-size: 13px;
+  font-weight: 500;
+}
+.gallery-app .timeline-tooltip small,
+.gallery-app .timeline-legend {
+  font-size: 9px;
+  font-weight: 600;
+}
+.gallery-app .timeline-title {
+  font-size: 11px;
+  font-weight: 500;
+}
+.gallery-app .timeline-tooltip b {
+  font-size: 14px;
+  font-weight: 600;
+}
+.gallery-app .timeline-tooltip > span,
+.gallery-app .timeline-note p {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.gallery-app .lightbox-image-caption,
+.gallery-app .lightbox-section {
+  font-size: 8px;
+  font-weight: 700;
+}
+.gallery-app .lightbox-counter {
+  font-size: 13px;
+  font-weight: 500;
+}
+.gallery-app .lightbox-placeholder small,
+.gallery-app .fact-row span {
+  font-size: 8px;
+  font-weight: 700;
+}
+.gallery-app .fact-row b {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.gallery-app .detail-section h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.gallery-app .detail-section p,
+.gallery-app .detail-callout p {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+}
+.gallery-app .detail-callout h3 {
+  font-size: 12px;
+}
+
+.shared-map-app .shared-map-actions button {
+  font-size: 8px;
+  font-weight: 800;
+}
+.shared-map-app .shared-map-stage-heading h1 {
+  font-size: 32px;
+  font-weight: 500;
+}
+.shared-map-app .shared-map-stage-heading > div:first-child > p:last-child {
+  font-size: 12px;
+  font-weight: 500;
+}
+.shared-map-app .shared-map-status,
+.shared-map-app .shared-map-instructions,
+.shared-map-app .shared-map-scale-note {
+  font-size: 8px;
+  font-weight: 700;
+}
+.shared-map-app .map-location-heading h2,
+.shared-map-app .map-start-card h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+.shared-map-app .map-location-heading p,
+.shared-map-app .map-ticket-status small {
+  font-size: 8px;
+  font-weight: 600;
+}
+.shared-map-app .map-ticket-status b {
+  font-size: 12px;
+  font-weight: 600;
+}
+.shared-map-app .map-start-card > p:not(.eyebrow) {
+  font-size: 11px;
+  font-weight: 500;
+}
+.shared-map-app .map-start-card button {
+  font-size: 8px;
+  font-weight: 800;
+}
+.shared-map-app .map-room-list-heading h3 {
+  font-size: 17px;
+  font-weight: 500;
+}
+.shared-map-app .map-room-link {
+  font-size: 9px;
+  font-weight: 500;
+}
+.shared-map-app .map-object-link {
+  font-size: 10px;
+  font-weight: 500;
+}
+.shared-map-app .shared-map-notice {
+  font-size: 12px;
+  font-weight: 500;
+}
+.shared-map-app .map-area-label {
+  font-size: 8px;
+  font-weight: 600;
+}
+.shared-map-app .map-gate-label,
+.shared-map-app .map-ticket-label {
+  font-size: 7px;
+  font-weight: 600;
+}
+.shared-map-app .map-legend {
+  font-size: 8px;
+  font-weight: 600;
+}
+.shared-map-app .interaction-copy small {
+  font-size: 7px;
+  font-weight: 800;
+}
+.shared-map-app .interaction-copy b {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.museum-game-shell .hud-location small {
+  font-size: 9px;
+  font-weight: 700;
+}
+.museum-game-shell .hud-camera,
+.museum-game-shell .hud-2d-button {
+  font-size: 10px;
+  font-weight: 700;
+}
+.museum-game-shell .hud-ticket {
+  font-size: 9px;
+  font-weight: 700;
+}
+.museum-game-shell .game-controlbar span,
+.museum-game-shell .game-controlbar b {
+  font-size: 10px;
+  font-weight: 700;
+}
+.museum-game-shell .interaction-copy small {
+  font-size: 7px;
+  font-weight: 800;
+}
+.museum-game-shell .interaction-copy b {
+  font-size: 14px;
+  font-weight: 500;
+}
+.museum-game-shell .interaction-key {
+  font-size: 13px;
+  font-weight: 600;
+}
+.museum-game-shell .start-topline,
+.museum-game-shell .start-topline button {
+  font-size: 8px;
+  font-weight: 700;
+}
+.museum-game-shell .start-content .eyebrow {
+  font-size: 9px;
+  font-weight: 700;
+}
+.museum-game-shell .start-copy {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.58;
+}
+.museum-game-shell .start-button {
+  font-size: 10px;
+  font-weight: 800;
+}
+.museum-game-shell .start-control-notes {
+  font-size: 8px;
+  font-weight: 600;
+}
+.museum-game-shell .pause-topline,
+.museum-game-shell .pause-footer {
+  font-size: 7px;
+  font-weight: 700;
+}
+.museum-game-shell .pause-panel > .eyebrow {
+  font-size: 8px;
+}
+.museum-game-shell .pause-panel h2 {
+  font-size: 29px;
+  font-weight: 500;
+}
+.museum-game-shell .pause-primary,
+.museum-game-shell .pause-secondary {
+  font-size: 9px;
+  font-weight: 700;
+}
+.museum-game-shell .pause-back-link {
+  font-size: 8px;
+  font-weight: 700;
+}
+.museum-game-shell .control-guide-row {
+  font-size: 12px;
+  font-weight: 500;
+}
+.museum-game-shell .control-guide-row kbd {
+  font-size: 8px;
+  font-weight: 600;
+}
+.museum-game-shell .accuracy-notice b {
+  font-size: 8px;
+  font-weight: 700;
+}
+.museum-game-shell .accuracy-notice p,
+.museum-game-shell .about-source-note {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.58;
+}
+.museum-game-shell .map-heading .eyebrow {
+  font-size: 8px;
+}
+.museum-game-shell .map-heading h2 {
+  font-size: 27px;
+  font-weight: 500;
+}
+.museum-game-shell .map-heading p:last-child {
+  font-size: 11px;
+  font-weight: 500;
+}
+.museum-game-shell .map-area-label {
+  font-size: 8px;
+  font-weight: 600;
+}
+.museum-game-shell .map-gate-label,
+.museum-game-shell .map-ticket-label {
+  font-size: 7px;
+  font-weight: 600;
+}
+.museum-game-shell .map-legend {
+  font-size: 8px;
+  font-weight: 600;
+}
+.artifact-panel .viewer-hud,
+.artifact-panel .viewer-floor-caption {
+  font-size: 7px;
+  font-weight: 700;
+}
+.artifact-panel .artifact-detail-header .eyebrow {
+  font-size: 8px;
+}
+.artifact-panel .artifact-detail-header h2 {
+  font-size: 32px;
+  font-weight: 500;
+}
+.artifact-panel .artifact-alternate {
+  font-size: 12px;
+  font-weight: 500;
+}
+.artifact-panel .artifact-meta-grid small,
+.artifact-panel .artifact-source small {
+  font-size: 7px;
+  font-weight: 700;
+}
+.artifact-panel .artifact-model-source small {
+  font-size: 8px;
+  font-weight: 700;
+}
+.artifact-panel .artifact-meta-grid b {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.artifact-panel .artifact-info-section p {
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.artifact-panel .artifact-model-source p {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.artifact-panel .artifact-source p {
+  font-size: 10px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.artifact-panel .artifact-info-section h3 {
+  font-size: 16px;
+  font-weight: 500;
+}
+.artifact-panel .artifact-detail-footer {
+  font-size: 7px;
+  font-weight: 700;
+}
+.artifact-panel .artifact-detail-footer button {
+  font-size: 8px;
+  font-weight: 700;
+}
+.artifact-panel .artifact-detail-footer b {
+  font-size: 7px;
+  font-weight: 600;
+}
+
+.ticket-dialog-header .eyebrow {
+  font-size: 8px;
+}
+.ticket-dialog-header h2 {
+  font-size: 23px;
+  font-weight: 500;
+}
+.ticket-dialog-header p:last-child {
+  font-size: 11px;
+  font-weight: 500;
+}
+.form-label {
+  font-size: 10px;
+  font-weight: 700;
+}
+.ticket-name-input {
+  font-size: 12px;
+  font-weight: 500;
+}
+.form-note,
+.ticket-privacy,
+.ticket-issuing > span {
+  font-size: 7px;
+  font-weight: 600;
+}
+.visitor-type-card b {
+  font-size: 9px;
+  font-weight: 600;
+}
+.visitor-type-card small {
+  font-size: 7px;
+}
+.visitor-type-card em {
+  font-size: 6px;
+}
+.free-entry-notice b {
+  font-size: 12px;
+  font-weight: 500;
+}
+.free-entry-notice small,
+.free-entry-notice strong {
+  font-size: 8px;
+  font-weight: 600;
+}
+.ticket-submit {
+  font-size: 9px;
+  font-weight: 800;
+}
+.ticket-issuing h3 {
+  font-size: 21px;
+}
+.ticket-issuing p {
+  font-size: 12px;
+}
+.ticket-ready-heading h3 {
+  font-size: 20px;
+}
+.ticket-ready-heading p {
+  font-size: 10px;
+}
+.no-ticket-copy .eyebrow {
+  font-size: 7px;
+}
+.no-ticket-copy h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+.no-ticket-copy p {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+.counter-direction {
+  font-size: 8px;
+  font-weight: 800;
+}
+.no-ticket-actions button:first-child {
+  font-size: 8px;
+  font-weight: 800;
+}
+.no-ticket-dismiss {
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.model-library-app .model-library-intro > p:last-of-type {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.model-library-app .model-record-note,
+.model-library-app .model-record-facts dd,
+.model-library-app .model-missing-list p,
+.model-library-app .model-missing-panel > div:first-child > p:last-child {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+.model-library-app .model-library-stat small,
+.model-library-app .model-preview-caption,
+.model-library-app .model-record-facts dt {
+  font-size: 8px;
+  font-weight: 700;
+}
+.model-library-app .model-library-back,
+.model-library-app .model-preview-toolbar,
+.model-library-app .model-record-title > span,
+.model-library-app .model-download-link,
+.model-library-app .model-list-copy small,
+.model-library-app .model-missing-list a {
+  font-size: 8px;
+  font-weight: 700;
+}
+.model-library-app .model-library-back {
+  font-size: 9px;
+}
+.model-library-app .model-record-title h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.model-library-app .model-list-heading h2 {
+  font-size: 23px;
+  font-weight: 500;
+}
+.model-library-app .model-list-item {
+  font-weight: 500;
+}
+.model-library-app .model-list-index,
+.model-library-app .model-missing-list article > span {
+  font-size: 9px;
+}
+.model-library-app .model-list-copy b {
+  font-size: 14px;
+  font-weight: 500;
+}
+.model-library-app .model-missing-panel h2 {
+  font-size: 28px;
+  font-weight: 500;
+}
+.model-library-app .model-missing-list h3 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+@media (max-width: 1050px) {
+  .museum-game-shell .game-controlbar span,
+  .museum-game-shell .game-controlbar b {
+    font-size: 8px;
+  }
+  .museum-game-shell .hud-camera,
+  .museum-game-shell .hud-ticket,
+  .museum-game-shell .hud-2d-button {
+    font-size: 8px;
+  }
+  .museum-game-shell .interaction-copy b,
+  .shared-map-app .interaction-copy b {
+    font-size: 12px;
+  }
+  .museum-game-shell .start-topline,
+  .museum-game-shell .start-topline button {
+    font-size: 7px;
+  }
+  .museum-game-shell .start-copy {
+    font-size: 12px;
+  }
+  .museum-game-shell .start-control-notes {
+    font-size: 7px;
+  }
+  .ticket-dialog-header h2 {
+    font-size: 20px;
+  }
+  .no-ticket-copy h3 {
+    font-size: 16px;
+  }
+  .museum-game-shell .pause-panel h2 {
+    font-size: 24px;
+  }
+  .museum-game-shell .map-heading h2 {
+    font-size: 24px;
+  }
+  .artifact-panel .artifact-detail-header h2 {
+    font-size: 27px;
+  }
+}
+
+@media (max-width: 760px) {
+  .gallery-app .gallery-search input {
+    font-size: 10px;
+  }
+  .gallery-app .switch-3d {
+    font-size: 8px;
+  }
+  .gallery-app .gallery-hero-copy > p:not(.eyebrow) {
+    font-size: 12px;
+  }
+  .gallery-app .hero-metrics span {
+    font-size: 6px;
+  }
+  .gallery-app .section-heading h2 {
+    font-size: 24px;
+  }
+  .gallery-app .image-description,
+  .gallery-app .collection-tile p,
+  .gallery-app .research-note p:last-child {
+    font-size: 10px;
+  }
+  .gallery-app .collection-tile h3 {
+    font-size: 16px;
+  }
+  .gallery-app .tile-open {
+    font-size: 7px;
+  }
+  .gallery-app .image-card-meta,
+  .gallery-app .gallery-footer,
+  .gallery-app .gallery-footer button {
+    font-size: 7px;
+  }
+  .gallery-app .section-hero-heading h1 {
+    font-size: 26px;
+  }
+  .gallery-app .section-hero-heading p:last-child,
+  .gallery-app .section-accuracy-note {
+    font-size: 11px;
+  }
+  .gallery-app .timeline-title {
+    font-size: 11px;
+  }
+  .shared-map-app .shared-map-brand b {
+    font-size: 9px;
+  }
+  .shared-map-app .shared-map-brand small {
+    font-size: 7px;
+  }
+  .shared-map-app .shared-map-actions button {
+    font-size: 7px;
+  }
+  .shared-map-app .shared-map-stage-heading h1 {
+    font-size: 24px;
+  }
+  .shared-map-app .shared-map-stage-heading > div:first-child > p:last-child {
+    font-size: 10px;
+  }
+  .shared-map-app .shared-map-instructions {
+    font-size: 7px;
+  }
+  .shared-map-app .shared-map-scale-note {
+    font-size: 6px;
+  }
+  .museum-game-shell .interaction-copy b,
+  .shared-map-app .interaction-copy b {
+    font-size: 12px;
+  }
+  .museum-game-shell .game-controlbar span,
+  .museum-game-shell .game-controlbar b {
+    font-size: 7px;
+  }
+  .model-library-app .gallery-brand b {
+    font-size: 9px;
+  }
+  .model-library-app .gallery-brand small {
+    font-size: 7px;
+  }
+  .model-library-app .model-library-intro > p:last-of-type {
+    font-size: 14px;
+  }
+  .model-library-app .model-library-stat small {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 480px) {
+  .gallery-app .collection-tile p {
+    font-size: 9px;
+  }
+  .gallery-app .collection-tile h3 {
+    font-size: 15px;
+  }
+  .model-library-app .gallery-brand b {
+    font-size: 8px;
+  }
+  .model-library-app .gallery-brand small {
+    font-size: 7px;
+  }
+  .model-library-app .model-library-back,
+  .model-library-app .model-download-link {
+    font-size: 7px;
+  }
+}
+
+@media (max-width: 430px) {
+  .museum-game-shell .game-controlbar span,
+  .museum-game-shell .game-controlbar b {
+    font-size: 6px;
+  }
+}
+
+@media (max-width: 360px) {
+  .model-library-app .model-library-stat small {
+    font-size: 6px;
+  }
+}
