@@ -282,11 +282,11 @@ export default function DriveModelLibrary({
               <div>
                 <h3>Dancing Girl · <code>dancing_girl.glb</code></h3>
                 <p>
-                  A history-specific candidate is described as an Indus Valley
-                  figurine from Mohenjo-daro, but the creator does not identify it
-                  as the famous Dancing Girl. The page reports CC BY 4.0; its
-                  viewer was too heavy to verify here, so check the page for a
-                  download option and inspect the file before using that label.
+                  A downloadable, CC BY 4.0 candidate is described as an Indus
+                  Valley figurine from Mohenjo-daro, but the creator does not
+                  identify it as the famous Dancing Girl. Its viewer was too
+                  heavy to verify here; inspect the downloaded file before using
+                  that label.
                 </p>
                 <a
                   href="https://sketchfab.com/3d-models/indus-valley-civilization-sculpture-mohenjodaro-8ecb3c4f72274cb7b7c96b2b2fb88001"
