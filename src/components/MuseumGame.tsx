@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { Suspense, useCallback, useEffect, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
 import { AnimatePresence } from "framer-motion";
@@ -220,7 +220,9 @@ export default function MuseumGame({ onOpenGallery, onBackToModes }: Props) {
       >
         <Physics gravity={[0, -9.81, 0]} timeStep="vary" colliders={false}>
           <MuseumWorld />
-          <PlayerController />
+          <Suspense fallback={null}>
+            <PlayerController />
+          </Suspense>
         </Physics>
       </Canvas>
       {phase === "playing" && (

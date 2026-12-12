@@ -23,7 +23,7 @@ export function StartScreen({
   return (
     <motion.div
       className="start-screen"
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >

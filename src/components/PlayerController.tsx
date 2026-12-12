@@ -1,11 +1,12 @@
 import { useEffect, useRef } from "react";
+import { useAnimations, useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
   CapsuleCollider,
   RigidBody,
   type RapierRigidBody,
 } from "@react-three/rapier";
-import { Group, Vector3 } from "three";
+import { Group, Mesh, Vector3 } from "three";
 import { ARTIFACTS } from "../data";
 import { roomAtPosition } from "../museumMap";
 import {
@@ -15,6 +16,8 @@ import {
   useTicketStore,
   type MovementInput,
 } from "../store";
+const WALK_SPEED = 1.37;
+const RUN_SPEED = 3.3;
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 const dampAngle = (
@@ -30,64 +33,43 @@ const dampAngle = (
   return current + difference * (1 - Math.exp(-lambda * delta));
 };
 
+const VISITOR_MODEL_URL = "/models/characters/multidao_20.glb";
+
 function PlayerMesh() {
-  const group = useRef<Group>(null);
+  const avatarRoot = useRef<Group>(null);
+  const { scene, animations } = useGLTF(VISITOR_MODEL_URL);
+  const { actions } = useAnimations(animations, avatarRoot);
   const cameraMode = usePlayerStore((state) => state.cameraMode);
   const moving = usePlayerStore((state) => state.isMoving);
-  useFrame(({ clock }) => {
-    if (!group.current) return;
-    group.current.position.y =
-      Math.sin(clock.elapsedTime * (moving ? 10 : 2.5)) *
-      (moving ? 0.035 : 0.008);
-  });
+  const running = usePlayerStore((state) => state.isRunning);
+  const animationName = moving ? (running ? "correr" : "andar") : "parado";
+
+  useEffect(() => {
+    scene.traverse((object) => {
+      if (object instanceof Mesh) {
+        object.castShadow = true;
+        object.receiveShadow = true;
+      }
+    });
+  }, [scene]);
+
+  useEffect(() => {
+    const action = actions[animationName];
+    if (!action) return;
+    action.reset().fadeIn(0.18).play();
+    return () => {
+      action.fadeOut(0.18);
+    };
+  }, [actions, animationName]);
+
   return (
-    <group ref={group} visible={cameraMode === "tpp"}>
-      <mesh position={[0, -0.04, 0]} castShadow>
-        <capsuleGeometry args={[0.245, 0.52, 5, 12]} />
-        <meshStandardMaterial color="#675246" roughness={0.84} />
-      </mesh>
-      <mesh position={[0, 0.52, 0]} castShadow>
-        <sphereGeometry args={[0.16, 16, 14]} />
-        <meshStandardMaterial color="#a67555" roughness={0.8} />
-      </mesh>
-      <mesh position={[0, 0.61, -0.01]} castShadow>
-        <sphereGeometry
-          args={[0.165, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2.2]}
-        />
-        <meshStandardMaterial color="#29231d" roughness={0.9} />
-      </mesh>
-      <mesh position={[0, 0.02, 0.14]}>
-        <boxGeometry args={[0.28, 0.08, 0.02]} />
-        <meshStandardMaterial
-          color="#bd9a5b"
-          metalness={0.25}
-          roughness={0.6}
-        />
-      </mesh>
-      <mesh position={[-0.31, -0.08, 0]} rotation={[0, 0, -0.12]} castShadow>
-        <capsuleGeometry args={[0.065, 0.37, 4, 8]} />
-        <meshStandardMaterial color="#554139" roughness={0.9} />
-      </mesh>
-      <mesh position={[0.31, -0.08, 0]} rotation={[0, 0, 0.12]} castShadow>
-        <capsuleGeometry args={[0.065, 0.37, 4, 8]} />
-        <meshStandardMaterial color="#554139" roughness={0.9} />
-      </mesh>
-      <mesh position={[-0.12, -0.55, 0]} castShadow>
-        <capsuleGeometry args={[0.09, 0.32, 4, 8]} />
-        <meshStandardMaterial color="#38332d" roughness={0.94} />
-      </mesh>
-      <mesh position={[0.12, -0.55, 0]} castShadow>
-        <capsuleGeometry args={[0.09, 0.32, 4, 8]} />
-        <meshStandardMaterial color="#38332d" roughness={0.94} />
-      </mesh>
-      <mesh position={[-0.12, -0.75, 0.045]} castShadow>
-        <boxGeometry args={[0.19, 0.09, 0.3]} />
-        <meshStandardMaterial color="#a47746" roughness={0.88} />
-      </mesh>
-      <mesh position={[0.12, -0.75, 0.045]} castShadow>
-        <boxGeometry args={[0.19, 0.09, 0.3]} />
-        <meshStandardMaterial color="#a47746" roughness={0.88} />
-      </mesh>
+    <group
+      ref={avatarRoot}
+      position={[0, -0.87, 0]}
+      scale={1.05}
+      visible={cameraMode === "tpp"}
+    >
+      <primitive object={scene} />
     </group>
   );
 }
@@ -199,7 +181,8 @@ export default function PlayerController() {
     }
     const velocity = body.linvel();
     const hasMovementInput = canMove && direction.lengthSq() > 0;
-    const targetSpeed = input.run ? 7.2 : 4.3;
+    // Match the source avatar's one-second walk (1.37 m) and run (2.2 m / 0.667 s) cycles.
+    const targetSpeed = input.run ? RUN_SPEED : WALK_SPEED;
     const targetVelocityX = hasMovementInput ? direction.x * targetSpeed : 0;
     const targetVelocityZ = hasMovementInput ? direction.z * targetSpeed : 0;
     const acceleration = hasMovementInput ? 16 : 22;
@@ -245,13 +228,20 @@ export default function PlayerController() {
       camera.rotation.y = yawRef.current;
       camera.rotation.x = pitchRef.current;
     } else {
-      const target = new Vector3(
-        position.x + Math.sin(yawRef.current) * 5.1,
-        position.y + 2.65 + Math.sin(pitchRef.current) * 1.3,
-        position.z + Math.cos(yawRef.current) * 5.1,
+      const forwardX = -Math.sin(yawRef.current);
+      const forwardZ = -Math.cos(yawRef.current);
+      const lookAhead = 2.4;
+      const cameraPosition = new Vector3(
+        position.x - forwardX * 4.5,
+        position.y + 2.35 + Math.sin(pitchRef.current) * 1.1,
+        position.z - forwardZ * 4.5,
       );
-      camera.position.lerp(target, 1 - Math.exp(-delta * 5));
-      camera.lookAt(position.x, position.y + 0.58, position.z);
+      camera.position.lerp(cameraPosition, 1 - Math.exp(-delta * 5));
+      camera.lookAt(
+        position.x + forwardX * lookAhead,
+        position.y + 1.1,
+        position.z + forwardZ * lookAhead,
+      );
     }
 
     if (phase === "playing") {
@@ -300,7 +290,7 @@ export default function PlayerController() {
     if (meshRef.current && !moving)
       meshRef.current.rotation.y = dampAngle(
         meshRef.current.rotation.y,
-        Math.PI,
+        yawRef.current + Math.PI,
         3,
         delta,
       );
