@@ -7846,3 +7846,857 @@ button:disabled {
     height: 40px;
   }
 }
+
+/* 2D floorplan: keep the map, room index, and touch controls legible at every size. */
+.shared-map-app {
+  height: 100dvh;
+  min-height: 100dvh;
+}
+.shared-map-app .shared-map-layout {
+  grid-template-columns: minmax(0, 1fr) minmax(290px, 320px);
+  gap: clamp(18px, 2.2vw, 34px);
+  padding: clamp(18px, 3vh, 32px) clamp(18px, 3.2vw, 48px) 20px;
+}
+.shared-map-app .shared-map-stage-heading {
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.shared-map-app .shared-map-stage-heading h1 {
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+.shared-map-app .shared-map-stage-heading > div:first-child > p:last-child {
+  max-width: 620px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.shared-map-app .shared-map-status,
+.shared-map-app .shared-map-instructions,
+.shared-map-app .shared-map-scale-note {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+.shared-map-app .shared-map-canvas-wrap {
+  min-width: 0;
+  overflow: hidden;
+}
+.shared-map-app .shared-map-canvas-wrap .museum-map-svg {
+  width: min(100%, 520px);
+  height: auto;
+  max-height: 100%;
+}
+.shared-map-app .map-area-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.65px;
+  fill: #c5b384;
+}
+.shared-map-app .map-active + .map-area-label {
+  fill: #f4dda0;
+}
+.shared-map-app .map-gate-label,
+.shared-map-app .map-ticket-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+.shared-map-app .map-room-list-heading h3 {
+  font-size: 20px;
+}
+.shared-map-app .map-room-link {
+  min-height: 39px;
+  gap: 10px;
+  padding: 6px 8px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+.shared-map-app .map-room-link-icon {
+  flex: 0 0 30px;
+  width: 30px;
+  height: 27px;
+  font-size: 10px;
+  font-weight: 700;
+}
+.shared-map-app .map-room-link > span:nth-child(2),
+.shared-map-app .map-object-link > span:nth-child(2) {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.shared-map-app .map-object-link {
+  min-height: 38px;
+  gap: 10px;
+  font-size: 12px;
+}
+.shared-map-app .map-location-heading p,
+.shared-map-app .map-ticket-status small {
+  font-size: 10px;
+  line-height: 1.4;
+}
+.shared-map-app .map-ticket-status b {
+  font-size: 14px;
+}
+.shared-map-app .map-start-card > p:not(.eyebrow) {
+  font-size: 13px;
+  line-height: 1.55;
+}
+.shared-map-app .map-start-card button {
+  min-height: 42px;
+  font-size: 10px;
+}
+.shared-map-app .shared-map-instructions {
+  min-height: 44px;
+  gap: 12px;
+  padding: 6px 10px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 1050px) and (min-width: 761px) {
+  .shared-map-app .shared-map-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(250px, 285px);
+    gap: 18px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+  .shared-map-app .shared-map-sidebar {
+    padding-left: 14px;
+  }
+  .shared-map-app .shared-map-canvas-wrap {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .shared-map-app {
+    height: auto;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+  .shared-map-app .shared-map-topbar {
+    min-height: 60px;
+    flex: 0 0 60px;
+  }
+  .shared-map-app .shared-map-layout {
+    min-height: calc(100dvh - 60px);
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 22px;
+    padding: 16px clamp(12px, 4vw, 24px) 30px;
+    overflow: visible;
+  }
+  .shared-map-app .shared-map-stage {
+    flex: 0 0 auto;
+  }
+  .shared-map-app .shared-map-stage-heading {
+    align-items: flex-start;
+    margin-bottom: 13px;
+  }
+  .shared-map-app .shared-map-stage-heading h1 {
+    max-width: 560px;
+    font-size: clamp(24px, 6vw, 32px);
+  }
+  .shared-map-app .shared-map-stage-heading > div:first-child > p:last-child {
+    max-width: 520px;
+    font-size: 13px;
+  }
+  .shared-map-app .shared-map-canvas-wrap {
+    flex: 0 0 auto;
+    height: auto;
+    min-height: 0;
+    padding: 42px 14px 140px;
+    overflow: visible;
+  }
+  .shared-map-app .shared-map-canvas-wrap .museum-map-svg {
+    width: min(100%, 500px);
+    height: auto;
+    max-height: none;
+  }
+  .shared-map-app .map-north-mark {
+    top: 11px;
+    left: 14px;
+    font-size: 11px;
+  }
+  .shared-map-app .map-north-mark b {
+    font-size: 17px;
+  }
+  .shared-map-app .shared-map-scale-note {
+    top: 13px;
+    right: 12px;
+    bottom: auto;
+    max-width: 68%;
+    text-align: right;
+    font-size: 8px;
+    line-height: 1.35;
+  }
+  .shared-map-app .shared-map-instructions {
+    min-height: 54px;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center;
+    justify-content: flex-start;
+    gap: 7px 13px;
+    margin-top: 10px;
+    padding: 9px 12px;
+    overflow: visible;
+    font-size: 10px;
+    line-height: 1.4;
+    white-space: normal;
+  }
+  .shared-map-app .shared-map-instructions i {
+    display: none;
+  }
+  .shared-map-app .map-touch-pad {
+    left: 12px;
+    bottom: 10px;
+    width: 132px;
+    height: 120px;
+    gap: 4px;
+  }
+  .shared-map-app .map-touch-pad .touch-control-button {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    font-size: 18px;
+  }
+  .shared-map-app .map-touch-pad .touch-run-button {
+    width: 38px;
+    height: 28px;
+    font-size: 7px;
+  }
+  .shared-map-app .map-touch-interact {
+    right: 14px;
+    bottom: 16px;
+    width: 58px;
+    height: 46px;
+  }
+  .shared-map-app .shared-map-sidebar {
+    min-height: 0;
+    overflow: visible;
+    padding: 16px 0 12px;
+    border-top: 1px solid rgba(205, 176, 113, 0.15);
+    border-left: 0;
+  }
+  .shared-map-app .map-sidebar-current {
+    padding-bottom: 15px;
+  }
+  .shared-map-app .map-room-list,
+  .shared-map-app .map-objects-list {
+    margin-top: 20px;
+  }
+  .shared-map-app .map-room-link {
+    min-height: 44px;
+    font-size: 12px;
+  }
+  .shared-map-app .map-object-link {
+    min-height: 42px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 430px) {
+  .shared-map-app .shared-map-topbar {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 0 8px;
+  }
+  .shared-map-app .shared-map-brand b {
+    font-size: 9px;
+  }
+  .shared-map-app .shared-map-brand small {
+    font-size: 7px;
+  }
+  .shared-map-app .shared-map-actions button {
+    height: 34px;
+    padding: 0 7px;
+    font-size: 8px;
+  }
+  .shared-map-app .shared-map-layout {
+    padding-right: 10px;
+    padding-left: 10px;
+  }
+  .shared-map-app .shared-map-stage-heading h1 {
+    font-size: clamp(23px, 7vw, 29px);
+  }
+  .shared-map-app .shared-map-stage-heading > div:first-child > p:last-child {
+    font-size: 12px;
+  }
+  .shared-map-app .map-area-label {
+    font-size: 12px;
+  }
+  .shared-map-app .map-gate-label,
+  .shared-map-app .map-ticket-label {
+    font-size: 9px;
+  }
+  .shared-map-app .shared-map-instructions {
+    font-size: 9px;
+  }
+  .shared-map-app .map-touch-pad {
+    width: 120px;
+    height: 112px;
+  }
+  .shared-map-app .map-touch-pad .touch-control-button {
+    width: 35px;
+    height: 35px;
+  }
+  .shared-map-app .map-touch-pad .touch-run-button {
+    width: 35px;
+    height: 26px;
+  }
+}
+
+/* A clearer, gallery-led welcome screen; the live scene remains atmospheric behind it. */
+.museum-game-shell .start-screen {
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0;
+  background:
+    linear-gradient(90deg, rgba(11, 10, 8, 0.9) 0%, rgba(11, 10, 8, 0.78) 43%, rgba(11, 10, 8, 0.52) 100%),
+    radial-gradient(ellipse at 67% 41%, rgba(152, 112, 49, 0.24), transparent 54%),
+    rgba(10, 9, 8, 0.56);
+}
+.museum-game-shell .start-screen-grain {
+  opacity: 0.1;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgba(218, 190, 126, 0.045) 5px),
+    linear-gradient(90deg, transparent 0 72%, rgba(218, 190, 126, 0.06) 72.1%, transparent 72.2%);
+}
+.museum-game-shell .start-topline {
+  z-index: 3;
+  min-height: 66px;
+  padding: 0 clamp(18px, 4.5vw, 68px);
+  border-bottom-color: rgba(221, 193, 122, 0.18);
+  background: rgba(14, 12, 10, 0.38);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+}
+.museum-game-shell .start-topline button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #ddc996;
+  font-size: 10px;
+}
+.museum-game-shell .start-topline button span {
+  color: #e1c27b;
+  font-size: 16px;
+  transition: transform 160ms ease;
+}
+.museum-game-shell .start-topline button:hover span {
+  transform: translateX(-3px);
+}
+.museum-game-shell .start-topline > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #c2b18d;
+  font-size: 9px;
+}
+.museum-game-shell .start-topline > span i {
+  width: 20px;
+  height: 1px;
+  background: #c9a8668a;
+}
+.museum-game-shell .start-layout {
+  position: relative;
+  z-index: 2;
+  width: min(1260px, 91vw);
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(300px, 0.78fr);
+  align-items: center;
+  gap: clamp(36px, 7vw, 104px);
+  margin: auto;
+  padding: 92px 0 78px;
+}
+.museum-game-shell .start-content {
+  width: auto;
+  max-width: 680px;
+  margin: 0;
+  text-align: left;
+}
+.museum-game-shell .start-seal {
+  width: 50px;
+  height: 50px;
+  margin: 0 0 22px;
+  color: #ebd394;
+  font-size: 24px;
+  box-shadow: 0 0 32px #cfab6224, inset 0 0 15px #cfab621f;
+}
+.museum-game-shell .start-content .start-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin: 0 0 10px;
+  color: #d1b775;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+}
+.museum-game-shell .start-eyebrow::before {
+  width: 24px;
+  height: 1px;
+  background: #d1b775;
+  content: "";
+}
+.museum-game-shell .start-content h1 {
+  margin: 0 0 18px;
+  color: #f3ebd9;
+  font-size: clamp(62px, 6.4vw, 94px);
+  line-height: 0.93;
+  letter-spacing: -0.045em;
+}
+.museum-game-shell .start-content h1 em {
+  display: block;
+  margin-top: 7px;
+  color: #e3c77f;
+  font-weight: 400;
+}
+.museum-game-shell .start-copy {
+  max-width: 600px;
+  margin: 0;
+  color: #e0d7c4;
+  font-size: 17px;
+  line-height: 1.65;
+}
+.museum-game-shell .start-visit-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px 20px;
+  margin: 23px 0 20px;
+  color: #ad9d7d;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+.museum-game-shell .start-visit-tags span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+.museum-game-shell .start-visit-tags b {
+  color: #e2c77f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+.museum-game-shell .start-button {
+  width: min(330px, 100%);
+  min-height: 58px;
+  margin: 0;
+  padding: 0 20px;
+  border-color: rgba(247, 221, 163, 0.78);
+  color: #20180f;
+  background: linear-gradient(110deg, #c2a05d, #ecd18c);
+  box-shadow: 0 14px 34px rgba(112, 78, 31, 0.32);
+  font-size: 11px;
+  transition: filter 180ms ease, transform 180ms ease, box-shadow 180ms ease;
+}
+.museum-game-shell .start-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 17px 40px rgba(112, 78, 31, 0.44);
+}
+.museum-game-shell .start-button span {
+  font-size: 20px;
+}
+.museum-game-shell .start-switch-note {
+  margin: 10px 0 0;
+  color: #c1b69e;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.museum-game-shell .start-control-notes {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  margin-top: 27px;
+  color: #dfd2b8;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+}
+.museum-game-shell .start-control-notes > div {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.museum-game-shell .start-control-notes kbd {
+  padding: 0;
+  color: #e6cb87;
+  background: transparent;
+  font: 700 10px/1 "Inter Variable", Inter, sans-serif;
+  letter-spacing: 0.08em;
+}
+.museum-game-shell .start-control-notes span {
+  color: #b1a487;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.museum-game-shell .start-control-notes i {
+  width: 1px;
+  height: 25px;
+  background: #d9bb7542;
+}
+.museum-game-shell .start-controls-touch {
+  display: none;
+}
+.museum-game-shell .start-loading {
+  position: relative;
+  width: min(100%, 560px);
+  display: grid;
+  grid-template-columns: 12px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 4px 10px;
+  margin-top: 21px;
+  padding: 12px 14px 15px;
+  border: 1px solid rgba(224, 203, 159, 0.22);
+  color: #e2d6be;
+  background: rgba(18, 15, 11, 0.78);
+  -webkit-backdrop-filter: blur(9px);
+  backdrop-filter: blur(9px);
+}
+.museum-game-shell .start-loading-mark {
+  width: 8px;
+  height: 8px;
+  border: 1px solid #e1c27b;
+  border-top-color: transparent;
+  border-radius: 50%;
+  animation: startLoadingSpin 900ms linear infinite;
+}
+@keyframes startLoadingSpin {
+  to { transform: rotate(360deg); }
+}
+.museum-game-shell .start-loading-copy b,
+.museum-game-shell .start-loading-copy small {
+  display: block;
+}
+.museum-game-shell .start-loading-copy b {
+  font-size: 11px;
+  font-weight: 700;
+}
+.museum-game-shell .start-loading-copy small {
+  margin-top: 3px;
+  color: #b9ad98;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.museum-game-shell .start-loading > strong {
+  color: #e2c77f;
+  font-size: 11px;
+}
+.museum-game-shell .start-loading-track {
+  grid-column: 2 / 4;
+  height: 2px;
+  overflow: hidden;
+  background: #d7c28c31;
+}
+.museum-game-shell .start-loading-track i {
+  height: 100%;
+  display: block;
+  background: linear-gradient(90deg, #b28e4e, #edd48e);
+  transition: width 180ms ease;
+}
+.museum-game-shell .start-discovery-card {
+  position: relative;
+  width: min(100%, 390px);
+  justify-self: end;
+  padding: clamp(22px, 2.5vw, 32px);
+  border: 1px solid rgba(222, 193, 122, 0.3);
+  color: #e8ddc7;
+  background:
+    linear-gradient(135deg, rgba(37, 30, 20, 0.92), rgba(18, 16, 13, 0.9)),
+    rgba(18, 15, 11, 0.82);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.38), inset 0 1px rgba(255, 245, 221, 0.06);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.museum-game-shell .start-discovery-card::before {
+  position: absolute;
+  top: -1px;
+  left: 24px;
+  width: 58px;
+  height: 2px;
+  background: #e1c27b;
+  content: "";
+}
+.museum-game-shell .start-card-topline,
+.museum-game-shell .start-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #b7a580;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+}
+.museum-game-shell .start-card-topline b {
+  color: #e0c47d;
+  font-size: 10px;
+}
+.museum-game-shell .start-discovery-card h2 {
+  margin: 24px 0 8px;
+  color: #f1e6d0;
+  font: 500 clamp(28px, 2.7vw, 36px)/1.03 "Cormorant Garamond Variable", Georgia, serif;
+  letter-spacing: -0.02em;
+}
+.museum-game-shell .start-discovery-card h2 em {
+  color: #ddc27c;
+  font-weight: 400;
+}
+.museum-game-shell .start-card-intro {
+  margin: 0 0 18px;
+  color: #c4b9a4;
+  font-size: 13px;
+  line-height: 1.55;
+}
+.museum-game-shell .start-gallery-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.museum-game-shell .start-gallery-list li {
+  min-width: 0;
+  min-height: 40px;
+  display: grid;
+  grid-template-columns: 23px minmax(0, 1fr) 10px;
+  align-items: center;
+  gap: 6px;
+  border-top: 1px solid rgba(222, 193, 122, 0.16);
+}
+.museum-game-shell .start-gallery-list li > span {
+  color: #ad8b4e;
+  font-size: 9px;
+  font-weight: 700;
+}
+.museum-game-shell .start-gallery-list li b {
+  overflow: hidden;
+  color: #eee1c8;
+  font-size: 11px;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.museum-game-shell .start-gallery-list li i {
+  color: #cbb274;
+  font-size: 12px;
+  font-style: normal;
+}
+.museum-game-shell .start-card-footer {
+  margin-top: 19px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(222, 193, 122, 0.2);
+  font-size: 8px;
+}
+.museum-game-shell .start-card-footer > span:last-child {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #d5c6a6;
+}
+.museum-game-shell .start-card-footer b {
+  color: #e0c47d;
+  font-size: 8px;
+}
+.museum-game-shell .start-card-footer i {
+  color: #8e7c59;
+  font-size: 13px;
+  font-style: normal;
+}
+.museum-game-shell .start-coordinate {
+  z-index: 2;
+  right: clamp(18px, 4.5vw, 68px);
+  bottom: 18px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #c2ad7e;
+  font: 700 9px/1.4 "Inter Variable", Inter, sans-serif;
+  letter-spacing: 0.11em;
+}
+.museum-game-shell .start-coordinate i {
+  width: 20px;
+  height: 1px;
+  background: #c2ad7e72;
+}
+
+@media (max-width: 900px) and (min-width: 761px) {
+  .museum-game-shell .start-layout {
+    width: 94vw;
+    grid-template-columns: minmax(0, 1fr) minmax(270px, 0.7fr);
+    gap: 28px;
+  }
+  .museum-game-shell .start-content h1 {
+    font-size: clamp(56px, 7vw, 72px);
+  }
+  .museum-game-shell .start-discovery-card {
+    padding: 22px;
+  }
+  .museum-game-shell .start-gallery-list {
+    grid-template-columns: 1fr;
+  }
+  .museum-game-shell .start-gallery-list li {
+    min-height: 34px;
+  }
+}
+
+@media (max-width: 760px), (pointer: coarse) {
+  .museum-game-shell .start-screen {
+    align-items: stretch;
+    justify-content: flex-start;
+  }
+  .museum-game-shell .start-topline {
+    min-height: 58px;
+    padding: 0 16px;
+  }
+  .museum-game-shell .start-topline button {
+    font-size: 9px;
+  }
+  .museum-game-shell .start-topline > span {
+    font-size: 8px;
+  }
+  .museum-game-shell .start-layout {
+    width: min(620px, calc(100vw - 36px));
+    display: block;
+    margin: auto;
+    padding: 82px 0 60px;
+  }
+  .museum-game-shell .start-content {
+    max-width: none;
+  }
+  .museum-game-shell .start-seal {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 17px;
+    font-size: 22px;
+  }
+  .museum-game-shell .start-content h1 {
+    font-size: clamp(52px, 10vw, 72px);
+  }
+  .museum-game-shell .start-copy {
+    max-width: 570px;
+    font-size: 15px;
+  }
+  .museum-game-shell .start-visit-tags {
+    gap: 8px 15px;
+    margin: 18px 0 17px;
+    font-size: 8px;
+  }
+  .museum-game-shell .start-visit-tags b {
+    font-size: 11px;
+  }
+  .museum-game-shell .start-button {
+    min-height: 54px;
+  }
+  .museum-game-shell .start-control-notes {
+    margin-top: 22px;
+  }
+  .museum-game-shell .start-discovery-card {
+    display: none;
+  }
+  .museum-game-shell .start-coordinate {
+    right: 16px;
+    bottom: 12px;
+    font-size: 8px;
+  }
+}
+
+@media (pointer: coarse) {
+  .museum-game-shell .start-controls-desktop {
+    display: none;
+  }
+  .museum-game-shell .start-controls-touch {
+    display: flex;
+  }
+}
+
+@media (max-width: 480px) {
+  .museum-game-shell .start-topline {
+    padding: 0 11px;
+  }
+  .museum-game-shell .start-topline button {
+    gap: 6px;
+    font-size: 8px;
+  }
+  .museum-game-shell .start-topline button span {
+    font-size: 14px;
+  }
+  .museum-game-shell .start-topline > span {
+    gap: 6px;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+  }
+  .museum-game-shell .start-topline > span i {
+    width: 12px;
+  }
+  .museum-game-shell .start-layout {
+    width: calc(100vw - 32px);
+    padding-top: 76px;
+  }
+  .museum-game-shell .start-content h1 {
+    margin-bottom: 14px;
+    font-size: clamp(48px, 12vw, 62px);
+  }
+  .museum-game-shell .start-copy {
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .museum-game-shell .start-visit-tags {
+    gap: 8px 12px;
+  }
+  .museum-game-shell .start-visit-tags span {
+    gap: 4px;
+    font-size: 7px;
+  }
+  .museum-game-shell .start-control-notes {
+    justify-content: space-between;
+    gap: 7px;
+    font-size: 8px;
+  }
+  .museum-game-shell .start-control-notes kbd {
+    font-size: 9px;
+  }
+  .museum-game-shell .start-control-notes span {
+    font-size: 7px;
+  }
+  .museum-game-shell .start-control-notes i {
+    height: 21px;
+  }
+  .museum-game-shell .start-coordinate {
+    right: 10px;
+    bottom: 8px;
+    font-size: 7px;
+  }
+  .museum-game-shell .start-loading-copy small {
+    max-width: 230px;
+    font-size: 9px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .museum-game-shell .start-loading-mark {
+    animation: none;
+  }
+  .museum-game-shell .start-button {
+    transition: none;
+  }
+}
+
+.model-library-app .model-missing-list a {
+  width: fit-content;
+  display: block;
+  margin-top: 7px;
+  line-height: 1.45;
+}

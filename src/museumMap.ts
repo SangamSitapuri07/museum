@@ -11,6 +11,7 @@ export interface MuseumMapArea {
   w: number;
   h: number;
   label: string;
+  symbol: string;
   destination: WorldPoint;
 }
 
@@ -26,6 +27,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 300,
     h: 40,
     label: "VI · ART & ARCHITECTURE",
+    symbol: "VI",
     destination: [0, -99],
   },
   {
@@ -35,6 +37,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 300,
     h: 40,
     label: "V · ARCHAEOLOGY",
+    symbol: "V",
     destination: [0, -81],
   },
   {
@@ -44,6 +47,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 144,
     h: 42,
     label: "III · CITIES",
+    symbol: "III",
     destination: [-11.4, -62],
   },
   {
@@ -53,6 +57,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 144,
     h: 42,
     label: "IV · CRAFT",
+    symbol: "IV",
     destination: [11.4, -62],
   },
   {
@@ -62,6 +67,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 144,
     h: 42,
     label: "I · SEALS",
+    symbol: "I",
     destination: [-11.4, -43.5],
   },
   {
@@ -71,6 +77,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 144,
     h: 42,
     label: "II · DAILY LIFE",
+    symbol: "II",
     destination: [11.4, -43.5],
   },
   {
@@ -80,6 +87,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 300,
     h: 58,
     label: "CENTRAL ATRIUM",
+    symbol: "A",
     destination: [0, -24],
   },
   {
@@ -89,6 +97,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 148,
     h: 29,
     label: "ENTRANCE HALL",
+    symbol: "E",
     destination: [0, -6],
   },
   {
@@ -98,6 +107,7 @@ export const MUSEUM_MAP_AREAS: MuseumMapArea[] = [
     w: 340,
     h: 42,
     label: "MUSEUM GROUNDS",
+    symbol: "G",
     destination: [0, 14],
   },
 ];

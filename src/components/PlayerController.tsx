@@ -86,6 +86,11 @@ export default function PlayerController() {
   const lastMoving = useRef(false);
   const lastRunning = useRef(false);
   const publishTime = useRef(0);
+  // Reuse frame-loop vectors to avoid per-frame garbage and keep movement steady on mobile.
+  const forwardRef = useRef(new Vector3());
+  const rightRef = useRef(new Vector3());
+  const directionRef = useRef(new Vector3());
+  const cameraPositionRef = useRef(new Vector3());
   const { camera } = useThree();
   const startPosition = useRef(usePlayerStore.getState().position).current;
 
@@ -104,6 +109,7 @@ export default function PlayerController() {
     };
     const onKeyDown = (event: KeyboardEvent) => {
       if (
+        event.repeat ||
         event.target instanceof HTMLInputElement ||
         event.target instanceof HTMLTextAreaElement
       )
@@ -162,26 +168,27 @@ export default function PlayerController() {
       useTicketStore.getState().showNoTicketPrompt;
     const canMove = phase === "playing" && !uiBlocked;
     const input = usePlayerStore.getState().input;
-    const forward = new Vector3(
+    const forward = forwardRef.current.set(
       -Math.sin(yawRef.current),
       0,
       -Math.cos(yawRef.current),
     );
-    const right = new Vector3(
+    const right = rightRef.current.set(
       Math.cos(yawRef.current),
       0,
       -Math.sin(yawRef.current),
     );
-    const direction = new Vector3();
+    const direction = directionRef.current.set(0, 0, 0);
     if (canMove) {
       if (input.forward) direction.add(forward);
       if (input.backward) direction.sub(forward);
       if (input.right) direction.add(right);
       if (input.left) direction.sub(right);
-      if (direction.lengthSq() > 0) direction.normalize();
     }
+    const hasDirection = direction.lengthSq() > 0;
+    if (hasDirection) direction.normalize();
     const velocity = body.linvel();
-    const hasMovementInput = canMove && direction.lengthSq() > 0;
+    const hasMovementInput = canMove && hasDirection;
     // Match the source avatar's one-second walk (1.37 m) and run (2.2 m / 0.667 s) cycles.
     const targetSpeed = input.run ? RUN_SPEED : WALK_SPEED;
     const targetVelocityX = hasMovementInput ? direction.x * targetSpeed : 0;
@@ -232,7 +239,7 @@ export default function PlayerController() {
       const forwardX = -Math.sin(yawRef.current);
       const forwardZ = -Math.cos(yawRef.current);
       const lookAhead = 2.4;
-      const cameraPosition = new Vector3(
+      const cameraPosition = cameraPositionRef.current.set(
         position.x - forwardX * 4.5,
         position.y + 2.35 + Math.sin(pitchRef.current) * 1.1,
         position.z - forwardZ * 4.5,

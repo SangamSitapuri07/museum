@@ -91,22 +91,22 @@ function LoadedModel({
 export default function OptionalArtifactModel({
   artifact,
   useSourceModel = true,
-  modelScaleOverride,
 }: {
   artifact: ArtifactData;
   useSourceModel?: boolean;
-  modelScaleOverride?: number;
 }) {
   const modelLocation = artifact.modelPath ?? `artifacts/${artifact.model}`;
   const path = encodeURI(`${import.meta.env.BASE_URL}models/${modelLocation}`);
   const [available, setAvailable] = useState(false);
-  const fallback = (
-    <ArtifactMesh
-      meshType={artifact.meshType}
-      color={artifact.color}
-      scale={artifact.scale}
-    />
-  );
+  // Keep the Dancing Girl exhibit honest if its sourced reconstruction cannot load.
+  const fallback =
+    artifact.id === "dancing-girl" ? null : (
+      <ArtifactMesh
+        meshType={artifact.meshType}
+        color={artifact.color}
+        scale={artifact.scale}
+      />
+    );
 
   useEffect(() => {
     if (!useSourceModel) return;
@@ -125,9 +125,7 @@ export default function OptionalArtifactModel({
       <Suspense fallback={fallback}>
         <LoadedModel
           path={path}
-          scale={
-            modelScaleOverride ?? artifact.sourceModelScale ?? artifact.scale
-          }
+          scale={artifact.sourceModelScale ?? artifact.scale}
           faceFront={
             artifact.model === "priest_king.glb" ||
             artifact.modelPath?.includes("priest_king_from") === true

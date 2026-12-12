@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useRef } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef } from "react";
 import { Canvas } from "@react-three/fiber";
 import { Physics } from "@react-three/rapier";
 import { AnimatePresence } from "framer-motion";
@@ -44,6 +44,12 @@ export default function MuseumGame({ onOpenGallery, onBackToModes }: Props) {
   const setShowNoTicketPrompt = useTicketStore(
     (state) => state.setShowNoTicketPrompt,
   );
+  const lowPowerDevice = useMemo(() => {
+    const cores = navigator.hardwareConcurrency || 8;
+    const memory = (navigator as Navigator & { deviceMemory?: number })
+      .deviceMemory;
+    return cores <= 4 || (typeof memory === "number" && memory <= 4);
+  }, []);
 
   const requestLock = useCallback(() => {
     if (document.pointerLockElement || !canvasElement.current) return;
@@ -70,6 +76,7 @@ export default function MuseumGame({ onOpenGallery, onBackToModes }: Props) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (
+        event.repeat ||
         event.target instanceof HTMLInputElement ||
         event.target instanceof HTMLTextAreaElement
       )
@@ -206,11 +213,11 @@ export default function MuseumGame({ onOpenGallery, onBackToModes }: Props) {
     <div className="museum-game-shell" onClick={onSceneClick}>
       <Canvas
         className="museum-canvas"
-        shadows
-        dpr={[1, 1.6]}
+        dpr={[1, lowPowerDevice ? 1.15 : 1.6]}
         camera={{ position: [0, 3.8, 20], fov: 58, near: 0.1, far: 190 }}
+        shadows={!lowPowerDevice}
         gl={{
-          antialias: true,
+          antialias: !lowPowerDevice,
           alpha: false,
           powerPreference: "high-performance",
         }}

@@ -526,11 +526,13 @@ export default function SharedMap2D({
                 type="button"
                 key={area.id}
                 className={currentRoom === area.id ? "map-room-link is-current" : "map-room-link"}
+                aria-label={`Walk to ${GALLERY_NAMES[area.id]}`}
+                title={GALLERY_NAMES[area.id]}
                 onClick={() => setWalkRoute(area.destination)}
               >
-                <span className="map-room-link-icon">{area.label.split(" · ")[0]}</span>
+                <span className="map-room-link-icon" aria-hidden="true">{area.symbol}</span>
                 <span>{GALLERY_NAMES[area.id]}</span>
-                <b>↗</b>
+                <b aria-hidden="true">↗</b>
               </button>
             ))}
           </div>

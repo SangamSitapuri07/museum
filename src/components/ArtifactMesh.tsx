@@ -28,7 +28,6 @@ export default function ArtifactMesh({ meshType, color, scale = 1 }: Props) {
   );
 
   const stone = "#d2bd96";
-  const bronze = "#a87939";
 
   return (
     <group scale={scale}>
@@ -303,65 +302,6 @@ export default function ArtifactMesh({ meshType, color, scale = 1 }: Props) {
           <mesh position={[0.83, 0.069, 0]}>
             <boxGeometry args={[0.035, 0.018, 1.15]} />
             <meshStandardMaterial color="#594c3e" />
-          </mesh>
-        </group>
-      )}
-
-      {meshType === "dancing-girl" && (
-        <group>
-          <mesh position={[0, 0.32, 0]} castShadow>
-            <capsuleGeometry args={[0.085, 0.38, 5, 12]} />
-            <meshStandardMaterial
-              color={bronze}
-              metalness={0.72}
-              roughness={0.32}
-            />
-          </mesh>
-          <mesh position={[0, 0.61, 0]} castShadow>
-            <sphereGeometry args={[0.09, 16, 14]} />
-            <meshStandardMaterial
-              color={bronze}
-              metalness={0.72}
-              roughness={0.3}
-            />
-          </mesh>
-          <mesh position={[-0.2, 0.45, 0]} rotation={[0, 0, 0.7]} castShadow>
-            <capsuleGeometry args={[0.035, 0.33, 4, 8]} />
-            <meshStandardMaterial
-              color={bronze}
-              metalness={0.76}
-              roughness={0.31}
-            />
-          </mesh>
-          <mesh position={[0.2, 0.35, 0]} rotation={[0, 0, -0.65]} castShadow>
-            <capsuleGeometry args={[0.035, 0.31, 4, 8]} />
-            <meshStandardMaterial
-              color={bronze}
-              metalness={0.76}
-              roughness={0.31}
-            />
-          </mesh>
-          {[0.2, 0.25, 0.3, 0.35, 0.4].map((y) => (
-            <mesh
-              key={y}
-              position={[-0.28, y, 0]}
-              rotation={[Math.PI / 2, 0, 0]}
-            >
-              <torusGeometry args={[0.045, 0.009, 6, 14]} />
-              <meshStandardMaterial
-                color="#d0ad65"
-                metalness={0.85}
-                roughness={0.25}
-              />
-            </mesh>
-          ))}
-          <mesh position={[0, 0.1, 0]}>
-            <torusGeometry args={[0.14, 0.018, 8, 16]} />
-            <meshStandardMaterial
-              color={bronze}
-              metalness={0.72}
-              roughness={0.32}
-            />
           </mesh>
         </group>
       )}

@@ -194,11 +194,13 @@ function Pedestal({
           useSourceModel={shouldLoadSourceModel}
         />
       </group>
-      <Html transform position={[0, 0.29, 0.73]} distanceFactor={15} center>
-        <div className="artifact-world-label">
-          <b>{artifact.worldLabel}</b>
-        </div>
-      </Html>
+      {near && (
+        <Html transform position={[0, 0.29, 0.73]} distanceFactor={15} center>
+          <div className="artifact-world-label" aria-label={artifact.name}>
+            <b>{artifact.worldLabel}</b>
+          </div>
+        </Html>
+      )}
       <pointLight
         position={[0, 3.8, 0.25]}
         color="#ffdfa0"

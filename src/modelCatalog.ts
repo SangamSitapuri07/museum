@@ -165,6 +165,21 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
       "Interpretive city model, not a measured site survey. Credit Chenzoss and link the source and license when reusing it.",
   },
   {
+    id: "dancing-girl-ai-reconstruction",
+    file: "dancing_girl_mohenjo_daro_ai_reconstruction.glb",
+    title: "Dancing Girl (AI-generated reconstruction)",
+    category: "Objects",
+    sizeBytes: 1_383_064,
+    included: true,
+    creator: "naeemahmedrasheed",
+    license: "CC BY 4.0",
+    licenseUrl: ccBy,
+    sourceUrl:
+      "https://sketchfab.com/3d-models/dancing-girl-of-mohenjo-daro-reborn-in-3d-c680561ce1fb4556a30b5459fff22518",
+    note:
+      "The creator labels this AI-generated reconstruction as the Dancing Girl of Mohenjo-daro; it is not a verified scan of the National Museum object. The 62.7 MB source was simplified to about 388,000 triangles, Draco-compressed and resized to a 1024px WebP texture (about 1.38 MB). Attribution and source metadata are preserved.",
+  },
+  {
     id: "generated-brick",
     file: "museum-generated-brick.glb",
     title: "Museum-generated brick",
@@ -245,7 +260,7 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     file: "red_jasper_male_torso__harappa___-_3d_model.glb",
     title: "Red jasper male torso",
     category: "Objects",
-    sizeBytes: 61_677_868,
+    sizeBytes: 1_362_540,
     included: true,
     creator: "naeemahmedrasheed",
     license: "CC BY 4.0",
@@ -253,7 +268,7 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     sourceUrl:
       "https://sketchfab.com/3d-models/red-jasper-male-torso-harappa-3d-model-1bd44a715f6e41dd92f43ab80bbfc714",
     note:
-      "Large, high-detail model (about 1.9 million triangles). The Sketchfab record uses photogrammetry/scan tags; inspect the source record for the creator's provenance before reuse.",
+      "The original source is about 1.9 million triangles and carries photogrammetry/scan tags; inspect the creator's record for object-specific provenance. The bundled derivative was simplified to about 380,000 triangles, Draco-compressed and resized to a 1024px WebP texture (61.7 MB → 1.36 MB). Attribution metadata is preserved.",
   },
   {
     id: "seal",
@@ -287,7 +302,7 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     file: "the_great_bath.glb",
     title: "The Great Bath",
     category: "Architecture",
-    sizeBytes: 9_788_188,
+    sizeBytes: 1_861_636,
     included: true,
     creator: "Aplis",
     license: "CC BY 4.0",
@@ -295,7 +310,7 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     sourceUrl:
       "https://sketchfab.com/3d-models/the-great-bath-4796499b48e44d82b7286376c1d597cd",
     note:
-      "Mapped to the Great Bath exhibit. The digital model is not a measured archaeological survey; credit Aplis and link the source and license when reusing it.",
+      "Mapped to the Great Bath exhibit. The digital model is not a measured archaeological survey. The bundled derivative is Draco-compressed with 1024px WebP textures (9.79 MB → 1.86 MB); credit Aplis and link the source and license when reusing it.",
   },
   {
     id: "vault",

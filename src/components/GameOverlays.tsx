@@ -1,9 +1,8 @@
 import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls } from "@react-three/drei";
+import { OrbitControls, useProgress } from "@react-three/drei";
 import { AnimatePresence, motion } from "framer-motion";
-import type { ArtifactData } from "../data";
-import { GALLERY_NAMES } from "../data";
+import { ARTIFACTS, GALLERY_NAMES, type ArtifactData } from "../data";
 import {
   useGameStore,
   useMuseumStore,
@@ -20,6 +19,8 @@ export function StartScreen({
   onStart: () => void;
   onBack: () => void;
 }) {
+  const { active, progress } = useProgress();
+
   return (
     <motion.div
       className="start-screen"
@@ -27,63 +28,100 @@ export function StartScreen({
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
     >
-      <div className="start-screen-grain" />
-      <div className="start-topline">
-        <button onClick={onBack}>← EXPERIENCE SELECT</button>
-        <span>INDUS VALLEY · SOUTH ASIA</span>
-      </div>
-      <div className="start-content">
-        <div className="start-seal">H</div>
-        <p className="eyebrow">YOUR VISIT BEGINS HERE</p>
-        <h1>
-          Walk the
-          <br />
-          <em>Indus world.</em>
-        </h1>
-        <p className="start-copy">
-          A reconstructed museum route through the cities, crafts and ideas of
-          the Harappan civilization.
-        </p>
-        <div className="start-rule">
-          <span>✦</span>
-        </div>
-        <button className="start-button" onClick={onStart}>
-          BEGIN YOUR VISIT <span>→</span>
+      <div className="start-screen-grain" aria-hidden="true" />
+      <header className="start-topline">
+        <button onClick={onBack}>
+          <span aria-hidden="true">←</span> BACK TO EXPERIENCES
         </button>
-        <div className="start-control-notes">
-          <span>
-            <b>W A S D</b> MOVE
-          </span>
-          <i />
-          <span>
-            <b>E</b> INTERACT
-          </span>
-          <i />
-          <span>
-            <b>V</b> CAMERA
-          </span>
-        </div>
+        <span>MOHENJO-DARO <i /> INDUS VALLEY · 2500–1900 BCE</span>
+      </header>
+
+      <div className="start-layout">
+        <section className="start-content" aria-labelledby="welcome-title">
+          <div className="start-seal" aria-hidden="true">H</div>
+          <p className="eyebrow start-eyebrow">A RECONSTRUCTED MUSEUM EXPERIENCE</p>
+          <h1 id="welcome-title">
+            Walk the
+            <em>Indus world.</em>
+          </h1>
+          <p className="start-copy">
+            Explore the cities, craft and daily life of the Harappan world in a
+            self-guided museum visit. Move at your own pace; every label keeps
+            the evidence and the unknowns in view.
+          </p>
+          <div className="start-visit-tags" aria-label="Visit highlights">
+            <span><b>06</b> GALLERIES</span>
+            <span><b>{String(ARTIFACTS.length).padStart(2, "0")}</b> EXHIBITS</span>
+            <span><b>2D + 3D</b> WAYS TO EXPLORE</span>
+          </div>
+          <button className="start-button" onClick={onStart}>
+            BEGIN YOUR VISIT <span aria-hidden="true">→</span>
+          </button>
+          <p className="start-switch-note">
+            Switch between the 3D walk and shared 2D floorplan at any time.
+          </p>
+
+          <div className="start-control-notes start-controls-desktop" aria-label="Keyboard controls">
+            <div><kbd>W A S D</kbd><span>MOVE</span></div>
+            <i />
+            <div><kbd>MOUSE</kbd><span>LOOK</span></div>
+            <i />
+            <div><kbd>E</kbd><span>INTERACT</span></div>
+            <i />
+            <div><kbd>V</kbd><span>CAMERA</span></div>
+          </div>
+          <div className="start-control-notes start-controls-touch" aria-label="Touch controls">
+            <div><kbd>PAD</kbd><span>MOVE</span></div>
+            <i />
+            <div><kbd>DRAG</kbd><span>LOOK</span></div>
+            <i />
+            <div><kbd>E</kbd><span>INTERACT</span></div>
+          </div>
+
+          {active && (
+            <div className="start-loading" role="status" aria-live="polite">
+              <span className="start-loading-mark" aria-hidden="true" />
+              <span className="start-loading-copy">
+                <b>Preparing the galleries</b>
+                <small>Large models stream in only when you approach them.</small>
+              </span>
+              <strong>{Math.round(progress)}%</strong>
+              <span className="start-loading-track" aria-hidden="true">
+                <i style={{ width: `${Math.round(progress)}%` }} />
+              </span>
+            </div>
+          )}
+        </section>
+
+        <aside className="start-discovery-card" aria-label="Museum route">
+          <div className="start-card-topline">
+            <span>YOUR ROUTE THROUGH THE COLLECTION</span>
+            <b>01—06</b>
+          </div>
+          <h2>Six galleries.<br /><em>One shared story.</em></h2>
+          <p className="start-card-intro">
+            Follow a simple path through objects, streets and ideas—then return
+            to any room on the map.
+          </p>
+          <ol className="start-gallery-list">
+            <li><span>01</span><b>Seals &amp; signs</b><i>↗</i></li>
+            <li><span>02</span><b>Daily life</b><i>↗</i></li>
+            <li><span>03</span><b>Cities &amp; water</b><i>↗</i></li>
+            <li><span>04</span><b>Craft &amp; exchange</b><i>↗</i></li>
+            <li><span>05</span><b>Archaeology</b><i>↗</i></li>
+            <li><span>06</span><b>Art &amp; architecture</b><i>↗</i></li>
+          </ol>
+          <div className="start-card-footer">
+            <span>SELF-GUIDED VISIT</span>
+            <span><b>2D MAP</b> <i>↔</i> <b>3D WALK</b></span>
+          </div>
+        </aside>
       </div>
-      <div className="start-outline" aria-hidden="true">
-        <svg viewBox="0 0 760 650">
-          <path
-            d="M46 588V272h96v316M190 588V190h82v398M316 588V116h104v472M464 588V192h82v396M596 588V274h98v314M26 588h708M154 272h64m54-82h58m104-74h52m42 76h52m44 82h70M282 420h28v48h-28zm130-64h36v54h-36zm126 103h25v43h-25z"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M12 588h736M105 267h-20v321m482-322h22v322"
-            stroke="currentColor"
-            strokeOpacity=".42"
-            strokeWidth="7"
-          />
-        </svg>
-      </div>
+
       <div className="start-coordinate">
-        27°19′N
-        <br />
-        68°08′E
+        <span>MOHENJO-DARO</span>
+        <i />
+        <span>SINDH · SOUTH ASIA</span>
       </div>
     </motion.div>
   );
@@ -476,10 +514,7 @@ export function ArtifactPanel({
               <meshStandardMaterial color="#2b251d" roughness={0.92} />
             </mesh>
             <group position={[0, -0.64, 0]}>
-              <OptionalArtifactModel
-                artifact={artifact}
-                modelScaleOverride={artifact.scale}
-              />
+              <OptionalArtifactModel artifact={artifact} />
             </group>
             <OrbitControls
               enablePan={false}

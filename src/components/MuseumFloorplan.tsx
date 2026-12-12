@@ -148,7 +148,7 @@ export default function MuseumFloorplan({
               className={active ? "map-area map-active" : "map-area"}
             />
             <text
-              x={area.x + area.w / 2}
+              x={area.id === "exterior" ? area.x + area.w * 0.72 : area.x + area.w / 2}
               y={area.y + area.h / 2 + 4}
               textAnchor="middle"
               className="map-area-label"
@@ -159,7 +159,7 @@ export default function MuseumFloorplan({
         );
       })}
       <rect x="194" y="307" width="32" height="6" rx="2" className="map-gate" />
-      <text x="210" y="302" className="map-gate-label" textAnchor="middle">
+      <text x="210" y="319" className="map-gate-label" textAnchor="middle">
         MAIN GATE
       </text>
       <g className="map-ticket" transform="translate(166 325)">
@@ -168,7 +168,7 @@ export default function MuseumFloorplan({
           H
         </text>
       </g>
-      <text x="166" y="345" className="map-ticket-label" textAnchor="middle">
+      <text x="166" y="357" className="map-ticket-label" textAnchor="middle">
         VISITOR DESK
       </text>
       {ARTIFACTS.map((artifact) => {
