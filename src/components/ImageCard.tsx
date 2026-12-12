@@ -32,18 +32,25 @@ export default function ImageCard({
       aria-label={`View ${item.title}`}
     >
       <div className="image-card-media">
-        {!failed ? (
+        {item.image && !failed ? (
           <img
             src={item.image}
-            alt={item.title}
+            alt={item.imageAlt ?? item.title}
             loading="lazy"
             onError={() => setFailed(true)}
           />
-        ) : null}
-        {failed && (
-          <div className="image-placeholder">
+        ) : (
+          <div
+            className={`image-placeholder ${item.image ? "image-placeholder-unavailable" : "image-placeholder-record"}`}
+            aria-hidden="true"
+          >
             <span className="placeholder-glyph">{iconFor(item)}</span>
-            <span className="placeholder-word">FIELD NOTE</span>
+            <span className="placeholder-word">
+              {item.image ? "ARCHIVE IMAGE UNAVAILABLE" : "TEXT RECORD · NO PHOTO"}
+            </span>
+            {!item.image && item.imageNote && (
+              <span className="placeholder-note">{item.imageNote}</span>
+            )}
           </div>
         )}
         <div className="image-hover">

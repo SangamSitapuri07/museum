@@ -13,7 +13,8 @@ export default function EntranceGate() {
   const setGateAnimating = useMuseumStore((state) => state.setGateAnimating);
 
   useFrame((_state, delta) => {
-    const target = gateOpen ? -Math.PI / 2 : 0;
+    // The visitor approaches from +Z; positive Y rotation swings the panel inward to -Z.
+    const target = gateOpen ? Math.PI / 2 : 0;
     angle.current = MathUtils.damp(angle.current, target, 2.25, delta);
     if (gateRef.current) gateRef.current.rotation.y = angle.current;
     if (

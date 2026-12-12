@@ -1,3 +1,5 @@
+import { MUSEUM_IMAGES, getImageCredit, type GalleryImageCredit } from "./imageCredits";
+
 export type GalleryId =
   | "seals"
   | "daily-life"
@@ -72,8 +74,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "“Pashupati” and “Proto-Shiva” are modern labels, not translated Harappan names. The figure’s identity, posture and religious meaning remain uncertain; the Indus signs have not been securely deciphered.",
     archaeologicalRef:
       "Marshall, J. (ed.), Mohenjo-daro and the Indus Civilization (1931); Kenoyer, J. M., Ancient Cities of the Indus Valley Civilization (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e8/Pashupati_seal.jpg/600px-Pashupati_seal.jpg",
+    image: MUSEUM_IMAGES.pashupatiSeal,
   },
   {
     id: "unicorn-seal",
@@ -96,8 +97,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "It is debated whether the animal is mythical or a bull shown in profile. The object placed before it is not conclusively identified, and no accepted reading of the accompanying signs exists.",
     archaeologicalRef:
       "Kenoyer, J. M., Ancient Cities of the Indus Valley Civilization (1998); Parpola, A., Deciphering the Indus Script (1994).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Indus_unicorn_seal.jpg/600px-Indus_unicorn_seal.jpg",
+    image: MUSEUM_IMAGES.unicornSeal,
   },
   {
     id: "toy-cart",
@@ -120,8 +120,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "The label “toy” is convenient but not certain for every miniature object; some may have had ritual or symbolic uses. The precise form of full-size carts is reconstructed from several kinds of evidence.",
     archaeologicalRef:
       "Possehl, G. L., The Indus Civilization: A Contemporary Perspective (2002); Kenoyer (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/e/e3/Toy_cart_harappan.jpg/600px-Toy_cart_harappan.jpg",
+    image: MUSEUM_IMAGES.toyCart,
   },
   {
     id: "female-figurine",
@@ -144,8 +143,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "“Mother Goddess” is an interpretive label, not an established identification. The figurines’ roles—domestic, votive, playful or ritual—cannot be settled from appearance alone.",
     archaeologicalRef:
       "Kenoyer, J. M., Ancient Cities of the Indus Valley Civilization (1998); Miller, H. M.-L., The Archaeology of South Asia (2013).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Harappa_female_figurine.jpg/600px-Harappa_female_figurine.jpg",
+    image: MUSEUM_IMAGES.femaleFigurine,
   },
   {
     id: "great-bath",
@@ -168,8 +166,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "The building’s purpose is not identified by inscriptions. Ritual bathing is one hypothesis, but who used the structure and for what activities remain unknown.",
     archaeologicalRef:
       "Jansen, M., “Water Supply and Sewage Disposal at Mohenjo-Daro,” World Archaeology 21(2), 1989; UNESCO World Heritage Centre, Mohenjo-daro.",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Great_Bath_Mohenjo-daro.jpg/800px-Great_Bath_Mohenjo-daro.jpg",
+    image: MUSEUM_IMAGES.greatBath,
   },
   {
     id: "harappan-brick",
@@ -191,8 +188,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "The degree of standardization varies by site and period. Similar proportions do not by themselves tell us whether standards were imposed centrally or maintained by shared practice.",
     archaeologicalRef:
       "Jansen, M., Mohenjo-daro: City of the Indus Valley (1993); Kenoyer (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Harappan_pottery.jpg/600px-Harappan_pottery.jpg",
+    image: MUSEUM_IMAGES.brickDiagram,
   },
   {
     id: "red-torso",
@@ -214,8 +210,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "The head and limbs are missing, so the figure’s identity and original appearance are unknown. Comparisons with other ancient sculpture are useful but do not establish direct influence.",
     archaeologicalRef:
       "Kenoyer, J. M., Ancient Cities of the Indus Valley Civilization (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Harappan_Red_Jasper_Torso.jpg/600px-Harappan_Red_Jasper_Torso.jpg",
+    image: MUSEUM_IMAGES.redJasperTorso,
   },
   {
     id: "painted-pottery",
@@ -237,8 +232,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "The meaning of individual motifs is not securely known. Similar styles may reflect shared traditions, exchange between workshops or other connections.",
     archaeologicalRef:
       "Shaffer, J. G., “The Indus Valley, Baluchistan and Helmand Traditions,” in Chronologies in Old World Archaeology (1992).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Harappan_pottery.jpg/600px-Harappan_pottery.jpg",
+    image: MUSEUM_IMAGES.potteryJar,
   },
   {
     id: "bearded-man",
@@ -273,8 +267,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "“Priest-King” is a modern name. There is no direct evidence that the figure was a priest or ruler, and the political institutions of Harappan cities remain incompletely understood.",
     archaeologicalRef:
       "Mackay, E. J. H., Further Excavations at Mohenjo-daro (1938); Kenoyer (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d2/Mohenjo-daro_Priesterkoenig.jpeg/600px-Mohenjo-daro_Priesterkoenig.jpeg",
+    image: MUSEUM_IMAGES.priestKing,
   },
   {
     id: "mohenjo-model",
@@ -296,8 +289,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "A digital model simplifies a complex site and must not be mistaken for a complete reconstruction. Population estimates, the city’s political organization and the causes of urban change are debated.",
     archaeologicalRef:
       "UNESCO World Heritage Centre, Archaeological Ruins at Moenjodaro; Marshall (1931); Kenoyer (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mohenjo-daro_Sindh.jpeg/800px-Mohenjo-daro_Sindh.jpeg",
+    image: MUSEUM_IMAGES.cityPlan,
   },
   {
     id: "dancing-girl",
@@ -320,8 +312,7 @@ export const ARTIFACTS: ArtifactData[] = [
       "“Dancing Girl” is a modern title, not a proven description of her activity or status. The object’s original context and function do not establish whether it was a portrait, ritual figure or decorative object.",
     archaeologicalRef:
       "Mackay, E. J. H., Further Excavations at Mohenjo-daro (1938); Kenoyer (1998).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Dancing_girl_of_Mohenjo-daro.jpg/600px-Dancing_girl_of_Mohenjo-daro.jpg",
+    image: MUSEUM_IMAGES.dancingGirl,
   },
   {
     id: "weight-set",
@@ -343,15 +334,17 @@ export const ARTIFACTS: ArtifactData[] = [
       "The exact commodities weighed and the institutions that maintained measurement standards are unknown. Individual systems and values vary, and comparisons with other regions require caution.",
     archaeologicalRef:
       "Kenoyer (1998); Vidale, M., “Aspects of Harappan Urban Craft Production,” in Indus Ethnobiology (2010).",
-    image:
-      "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Harappan_weights.jpg/600px-Harappan_weights.jpg",
+    image: MUSEUM_IMAGES.weights,
   },
 ];
 
 export interface GalleryItem {
   id: string;
   title: string;
-  image: string;
+  image?: string;
+  imageAlt?: string;
+  imageNote?: string;
+  imageCredit?: GalleryImageCredit;
   period?: string;
   material?: string;
   dimensions?: string;
@@ -360,7 +353,6 @@ export interface GalleryItem {
   description: string;
   significance?: string;
   uncertainties?: string;
-  license?: string;
   tags: string[];
   source?: string;
   section: GalleryId;
@@ -372,9 +364,9 @@ const item = (
   data: Omit<GalleryItem, "section">,
   section: GalleryId,
 ): GalleryItem => ({
-  section,
-  license: "Wikimedia Commons — see source record",
   ...data,
+  section,
+  imageCredit: data.imageCredit ?? getImageCredit(data.image),
 });
 
 export const GALLERY_SECTIONS: {
@@ -453,6 +445,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "“Pashupati” is a modern label; the figure’s identity and meaning are unknown.",
       tags: ["seal", "figure", "script"],
       source: "National Museum, New Delhi",
+      imageAlt: "Historical halftone reproduction of the seated Pashupati seal with animals and a short sign row.",
+      imageNote: "Archival reproduction from E. J. H. Mackay’s 1935 publication, not a modern photograph of the museum object.",
     },
     "seals",
   ),
@@ -460,8 +454,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "seal-unicorn",
       title: "Single-horned animal seal",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Indus_unicorn_seal.jpg/600px-Indus_unicorn_seal.jpg",
+      image: ARTIFACTS[1].image!,
       period: "c. 2600–1900 BCE",
       material: "Steatite",
       location: "Multiple Indus sites",
@@ -473,26 +466,27 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Both the animal and the object before it remain unidentified.",
       tags: ["seal", "animal", "trade"],
       source: "Wikimedia Commons",
+      imageAlt: "Steatite seal with a single-horned animal and short Indus signs, photographed in a museum display.",
     },
     "seals",
   ),
   item(
     {
       id: "indus-script-tablet",
-      title: "Inscribed tablet",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Indus_script.jpg/600px-Indus_script.jpg",
+      title: "Seal faces and Indus signs",
+      image: MUSEUM_IMAGES.harappanSeals,
       period: "c. 2600–1900 BCE",
-      material: "Terracotta / stone examples",
+      material: "Fired steatite seals",
       location: "Several settlements",
       description:
-        "Short sequences of signs appear on seals, tablets, pottery and other objects.",
+        "This photograph shows several carved seal faces; short sign sequences also appear on tablets, pottery and other objects.",
       significance:
         "The script is central to questions about administration, identity and communication.",
       uncertainties:
         "No generally accepted decipherment exists; the number and nature of signs are debated.",
-      tags: ["script", "tablet", "inscription"],
+      tags: ["script", "seal", "inscription"],
       source: "Wikimedia Commons",
+      imageAlt: "Display of several carved Harappan seal faces with animal motifs and short sign sequences; no tablet is shown.",
     },
     "seals",
   ),
@@ -500,8 +494,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "elephant-seal",
       title: "Elephant seal",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/8/8b/Harappan_Seal.jpg/600px-Harappan_Seal.jpg",
+      image: MUSEUM_IMAGES.elephantSeal,
       period: "Mature Harappan",
       material: "Steatite",
       location: "Harappa and other sites",
@@ -509,6 +502,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Animals including elephants, bulls, rhinoceroses and composite creatures appear on seals.",
       tags: ["seal", "elephant", "animal"],
       source: "Wikimedia Commons",
+      imageAlt: "Two Harappan seal faces on display; the larger seal shows an elephant and Indus signs.",
     },
     "seals",
   ),
@@ -516,10 +510,10 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "script-signs",
       title: "Indus signs",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9c/Indus_script_symbols.svg/600px-Indus_script_symbols.svg.png",
+      image: undefined,
       period: "Mature Harappan",
-      description: "A visual survey of signs recorded on Indus objects.",
+      description: "A text record of the short sign sequences attested on seals and other objects.",
+      imageNote: "No rights-cleared sign chart or close-up is included for this record.",
       significance:
         "The short inscriptions have resisted proposed readings for generations.",
       uncertainties:
@@ -546,6 +540,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       uncertainties: "The sitter’s status and role are unknown.",
       tags: ["sculpture", "bust", "steatite"],
       source: "Wikimedia Commons",
+      imageAlt: "Steatite bust from Mohenjo-daro, photographed against a dark background.",
     },
     "daily-life",
   ),
@@ -567,6 +562,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "“Dancing Girl” is a modern name; the activity represented is uncertain.",
       tags: ["bronze", "figurine", "lost-wax"],
       source: "Wikimedia Commons",
+      imageAlt: "Bronze figure from Mohenjo-daro displayed standing on a museum pedestal.",
     },
     "daily-life",
   ),
@@ -574,8 +570,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "female-figurine-photo",
       title: "Female terracotta figurine",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f2/Harappa_female_figurine.jpg/600px-Harappa_female_figurine.jpg",
+      image: MUSEUM_IMAGES.femaleFigurine,
       period: "Mature Harappan",
       material: "Terracotta",
       location: "Harappa and other sites",
@@ -586,6 +581,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       uncertainties: "Their purpose cannot be inferred from form alone.",
       tags: ["terracotta", "figurine", "daily life"],
       source: "Wikimedia Commons",
+      imageAlt: "Two hand-modelled terracotta figurines shown in a museum display.",
     },
     "daily-life",
   ),
@@ -605,6 +601,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "“Toy” is a conventional description; not every miniature object had the same use.",
       tags: ["toy", "cart", "terracotta"],
       source: "Wikimedia Commons",
+      imageAlt: "A miniature wheeled cart from the National Museum, New Delhi.",
     },
     "daily-life",
   ),
@@ -612,8 +609,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "carnelian-beads",
       title: "Carnelian beads",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Harappan_beads.jpg/600px-Harappan_beads.jpg",
+      image: MUSEUM_IMAGES.carnelianPlate,
       period: "Mature Harappan",
       material: "Carnelian and other materials",
       location: "Harappa and other sites",
@@ -624,6 +620,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       uncertainties: "The route and organization of exchange varied over time.",
       tags: ["beads", "jewellery", "trade"],
       source: "Wikimedia Commons",
+      imageAlt: "A historical line illustration of decorated Harappan carnelian beads with a scale.",
     },
     "daily-life",
   ),
@@ -641,6 +638,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Shared forms coexist with regional and chronological differences.",
       tags: ["pottery", "painted", "ceramic"],
       source: "Wikimedia Commons",
+      imageAlt: "A painted Harappan pottery vessel in a museum collection.",
     },
     "daily-life",
   ),
@@ -660,6 +658,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "The goods measured and the authorities behind these conventions are unknown.",
       tags: ["weights", "trade", "measurement"],
       source: "Wikimedia Commons",
+      imageAlt: "A group of cubical Harappan weights in a museum display.",
     },
     "daily-life",
   ),
@@ -667,8 +666,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "city-aerial",
       title: "Mohenjo-daro: archaeological landscape",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mohenjo-daro_Sindh.jpeg/1000px-Mohenjo-daro_Sindh.jpeg",
+      image: MUSEUM_IMAGES.hero,
       period: "Mature Harappan",
       location: "Sindh, Pakistan",
       description:
@@ -679,6 +677,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Excavated areas represent only part of the original settlement and have undergone conservation changes.",
       tags: ["city", "mohenjo-daro", "site"],
       source: "Wikimedia Commons",
+      imageAlt: "Panoramic view across excavated brick buildings at Mohenjo-daro.",
     },
     "city-plan",
   ),
@@ -698,26 +697,27 @@ export const GALLERY_ITEMS: GalleryItem[] = [
       uncertainties: "Its specific social or ceremonial purpose is unknown.",
       tags: ["bath", "water", "architecture"],
       source: "Wikimedia Commons",
+      imageAlt: "Excavated brick pool and steps at Mohenjo-daro’s Great Bath.",
     },
     "city-plan",
   ),
   item(
     {
       id: "drainage",
-      title: "Street drainage",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Mohenjodaro_drainage.jpg/800px-Mohenjodaro_drainage.jpg",
+      title: "Drainage channel at Lothal",
+      image: MUSEUM_IMAGES.lothalDrainage,
       period: "Mature Harappan",
       material: "Brick",
-      location: "Mohenjo-daro",
+      location: "Lothal, Gujarat, India",
       description:
-        "Covered drains and bathing spaces are documented in several excavated neighbourhoods.",
+        "A brick-lined channel is visible among the excavated remains at Lothal.",
       significance:
-        "Water management was integrated into parts of the urban fabric.",
+        "The channel is a visible example of brick-built water management at the site.",
       uncertainties:
         "Preservation and excavation vary; not every household had the same facilities.",
       tags: ["drainage", "water", "engineering"],
       source: "Wikimedia Commons",
+      imageAlt: "Brick-lined drainage channel among excavated remains at Lothal.",
     },
     "city-plan",
   ),
@@ -725,8 +725,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "lothal",
       title: "Lothal settlement",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Lothal.jpg/800px-Lothal.jpg",
+      image: MUSEUM_IMAGES.lothalSite,
       period: "Mature Harappan",
       location: "Gujarat, India",
       description:
@@ -737,6 +736,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "The large basin at Lothal is often called a dockyard, but its precise function is debated.",
       tags: ["lothal", "water", "exchange"],
       source: "Wikimedia Commons",
+      imageAlt: "Archaeological remains at Lothal, Gujarat.",
     },
     "city-plan",
   ),
@@ -744,8 +744,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "dholavira",
       title: "Dholavira waterworks",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d6/Dholavira_sign_board.jpg/800px-Dholavira_sign_board.jpg",
+      image: MUSEUM_IMAGES.dholavira,
       period: "Mature Harappan",
       location: "Kutch, Gujarat, India",
       description:
@@ -756,6 +755,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "The operation and chronology of individual structures continue to be studied.",
       tags: ["dholavira", "reservoir", "water"],
       source: "Wikimedia Commons",
+      imageAlt: "Ruins within the Dholavira archaeological site.",
     },
     "city-plan",
   ),
@@ -763,8 +763,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "street-grid",
       title: "Street and block plan",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Mohenjodaro-streets.jpg/800px-Mohenjodaro-streets.jpg",
+      image: MUSEUM_IMAGES.cityPlan,
       period: "Mature Harappan",
       location: "Mohenjo-daro",
       description:
@@ -775,6 +774,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "The degree of planning differed between cities and across phases.",
       tags: ["streets", "grid", "planning"],
       source: "Wikimedia Commons",
+      imageAlt: "Original schematic street-grid diagram; not to scale and not a surveyed site plan.",
     },
     "city-plan",
   ),
@@ -793,6 +793,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "The original figure’s identity and full appearance are not known.",
       tags: ["sculpture", "jasper", "craft"],
       source: "Wikimedia Commons",
+      imageAlt: "Small red jasper male torso from Harappa, shown against a light background.",
     },
     "crafts",
   ),
@@ -800,8 +801,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "bronze-tools",
       title: "Copper-alloy tools",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/Harappan_bronze_tools.jpg/600px-Harappan_bronze_tools.jpg",
+      image: undefined,
       period: "Mature Harappan",
       material: "Copper and copper alloys",
       location: "Multiple sites",
@@ -813,6 +813,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Alloy composition and tool functions vary across examples.",
       tags: ["metal", "tools", "craft"],
       source: "Wikimedia Commons",
+      imageNote: "No photo is shown until a rights-cleared source is verified.",
     },
     "crafts",
   ),
@@ -820,8 +821,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "etched-carnelian",
       title: "Etched carnelian beads",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/Harappan_beads_carnelian.jpg/600px-Harappan_beads_carnelian.jpg",
+      image: MUSEUM_IMAGES.etchedCarnelian,
       period: "Mature Harappan",
       material: "Carnelian",
       location: "Indus sites and other exchange centres",
@@ -833,6 +833,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "The exact movement of craftspeople and objects is reconstructed from incomplete finds.",
       tags: ["beads", "trade", "carnelian"],
       source: "Wikimedia Commons",
+      imageAlt: "A close-up image of a single etched carnelian bead from Mohenjo-daro.",
     },
     "crafts",
   ),
@@ -840,8 +841,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "faience",
       title: "Faience and glazed objects",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/f/f9/Harappan_faience.jpg/600px-Harappan_faience.jpg",
+      image: undefined,
       period: "Mature Harappan",
       material: "Faience",
       location: "Multiple sites",
@@ -853,6 +853,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Recipes and production methods differed across time and place.",
       tags: ["faience", "glaze", "craft"],
       source: "Wikimedia Commons",
+      imageNote: "No object photo is shown until a rights-cleared source is verified.",
     },
     "crafts",
   ),
@@ -860,8 +861,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "harappa-site",
       title: "Harappa archaeological site",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/55/Harappa_Archaeological_site.jpg/900px-Harappa_Archaeological_site.jpg",
+      image: MUSEUM_IMAGES.harappaWell,
       period: "Excavated from 1920s",
       location: "Punjab, Pakistan",
       description:
@@ -871,6 +871,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Much of the ancient settlement was damaged before modern archaeological recording.",
       tags: ["harappa", "excavation", "site"],
       source: "Wikimedia Commons",
+      imageAlt: "A well and bathing platforms among the archaeological remains at Harappa.",
     },
     "archaeology",
   ),
@@ -878,8 +879,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "excavation-mohenjo",
       title: "Mohenjo-daro excavations",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Mohenjo-daro_Excavation.jpg/900px-Mohenjo-daro_Excavation.jpg",
+      image: MUSEUM_IMAGES.hero,
       period: "Major campaigns in the 1920s",
       location: "Sindh, Pakistan",
       description:
@@ -888,6 +888,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Archaeological methods and documentation have changed substantially since the first campaigns.",
       tags: ["excavation", "mohenjo-daro", "history"],
       source: "Wikimedia Commons",
+      imageAlt: "Panoramic view across excavated brick buildings at Mohenjo-daro.",
     },
     "archaeology",
   ),
@@ -895,8 +896,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "rakhigarhi",
       title: "Rakhigarhi landscape",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Rakhigarhi.jpg/900px-Rakhigarhi.jpg",
+      image: MUSEUM_IMAGES.rakhigarhi,
       period: "Harappan periods",
       location: "Haryana, India",
       description:
@@ -907,6 +907,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Site size estimates and settlement boundaries depend on survey methods and preservation.",
       tags: ["rakhigarhi", "site", "research"],
       source: "Wikimedia Commons",
+      imageAlt: "Landscape and mound at the Rakhigarhi archaeological site.",
     },
     "archaeology",
   ),
@@ -914,8 +915,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "john-marshall",
       title: "John Marshall",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/John_Marshall_archaeologist.jpg/600px-John_Marshall_archaeologist.jpg",
+      image: undefined,
       period:
         "Director-General of the Archaeological Survey of India, 1902–1928",
       location: "British India",
@@ -925,6 +925,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "His work publicized the civilization internationally, while later scholarship has revised many early interpretations.",
       tags: ["archaeologist", "history", "excavation"],
       source: "Wikimedia Commons",
+      imageNote: "Text-only record; no portrait is included without a verified image license.",
     },
     "archaeology",
   ),
@@ -953,6 +954,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "The modern title does not prove the figure’s activity or identity.",
       },
+      imageAlt: "Bronze figure from Mohenjo-daro displayed standing on a museum pedestal.",
     },
     "art-architecture",
   ),
@@ -981,6 +983,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "Neither the sitter’s title nor status is known.",
       },
+      imageAlt: "Steatite bust from Mohenjo-daro, photographed against a dark background.",
     },
     "art-architecture",
   ),
@@ -1008,6 +1011,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "Modern descriptions do not translate the original image or inscription.",
       },
+      imageAlt: "Steatite seal with a single-horned animal and short Indus signs, photographed in a museum display.",
     },
     "art-architecture",
   ),
@@ -1036,6 +1040,8 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "The Indus script is undeciphered and the image has no confirmed caption.",
       },
+      imageAlt: "Historical halftone reproduction of the seated Pashupati seal with animals and a short sign row.",
+      imageNote: "Archival reproduction from E. J. H. Mackay’s 1935 publication, not a modern photograph of the museum object.",
     },
     "art-architecture",
   ),
@@ -1063,6 +1069,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "A motif’s presence does not by itself reveal its meaning.",
       },
+      imageAlt: "A painted Harappan pottery vessel in a museum collection.",
     },
     "art-architecture",
   ),
@@ -1091,6 +1098,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "Function remains unconfirmed without inscriptions or other direct evidence.",
       },
+      imageAlt: "Excavated brick pool and steps at Mohenjo-daro’s Great Bath.",
     },
     "art-architecture",
   ),
@@ -1098,8 +1106,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "art-lothal",
       title: "Lothal basin and settlement",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/9/95/Lothal.jpg/900px-Lothal.jpg",
+      image: MUSEUM_IMAGES.lothalSite,
       period: "Mature Harappan",
       location: "Gujarat, India",
       description:
@@ -1119,6 +1126,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "The water regime and original function are still under discussion.",
       },
+      imageAlt: "Archaeological remains at Lothal, Gujarat.",
     },
     "art-architecture",
   ),
@@ -1126,8 +1134,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "art-jewellery",
       title: "Beads and personal ornament",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c7/Harappan_beads.jpg/600px-Harappan_beads.jpg",
+      image: MUSEUM_IMAGES.carnelianPlate,
       period: "Mature Harappan",
       material: "Carnelian, shell, faience and other materials",
       description:
@@ -1147,6 +1154,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "Wearers’ identities and social roles are rarely recoverable from an object alone.",
       },
+      imageAlt: "A historical line illustration of decorated Harappan carnelian beads with a scale.",
     },
     "art-architecture",
   ),
@@ -1154,8 +1162,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
     {
       id: "art-city-plan",
       title: "Urban blocks and streets",
-      image:
-        "https://upload.wikimedia.org/wikipedia/commons/thumb/c/ca/Mohenjodaro-streets.jpg/900px-Mohenjodaro-streets.jpg",
+      image: MUSEUM_IMAGES.cityPlan,
       period: "Mature Harappan",
       location: "Mohenjo-daro",
       description:
@@ -1174,6 +1181,7 @@ export const GALLERY_ITEMS: GalleryItem[] = [
         "Interpretive caution":
           "A modern plan simplifies a settlement that changed over centuries.",
       },
+      imageAlt: "Original schematic street-grid diagram; not to scale and not a surveyed site plan.",
     },
     "art-architecture",
   ),

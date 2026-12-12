@@ -37,6 +37,19 @@ export default function ImageLightbox({
   const sectionTitle =
     GALLERY_SECTIONS.find((section) => section.id === current.section)?.label ??
     "Collection";
+  const imageKindLabel = current.imageCredit
+    ? current.imageCredit.kind === "photograph"
+      ? "PHOTO"
+      : current.imageCredit.kind === "illustration"
+        ? "DIAGRAM"
+        : "ARCHIVAL REPRODUCTION"
+    : "TEXT-ONLY RECORD · NO IMAGE";
+  const rightsStatusPrefix =
+    current.imageCredit?.license === "Public domain"
+      ? "Public-domain status:"
+      : current.imageCredit?.license.startsWith("CC0")
+        ? "Dedicated under"
+        : "Licensed under";
   const details = [
     ["Period", current.period],
     ["Material", current.material],
@@ -72,18 +85,22 @@ export default function ImageLightbox({
       <div className="lightbox-layout">
         <div className="lightbox-visual">
           <div className="lightbox-image-wrap">
-            {!imageFailed ? (
+            {current.image && !imageFailed ? (
               <img
                 key={current.id}
                 src={current.image}
-                alt={current.title}
+                alt={current.imageAlt ?? current.title}
                 onError={() => setImageFailed(true)}
               />
-            ) : null}
-            {imageFailed && (
+            ) : (
               <div className="lightbox-placeholder">
                 <span>◈</span>
-                <small>ARCHIVE IMAGE UNAVAILABLE</small>
+                <small>
+                  {current.image ? "ARCHIVE IMAGE UNAVAILABLE" : "TEXT-ONLY ARCHIVE RECORD"}
+                </small>
+                {!current.image && current.imageNote && (
+                  <p>{current.imageNote}</p>
+                )}
               </div>
             )}
           </div>
@@ -102,8 +119,22 @@ export default function ImageLightbox({
             ›
           </button>
           <div className="lightbox-image-caption">
-            <span>COLLECTION IMAGE</span>
-            <span>{current.license || "Historical object"}</span>
+            <span>
+              {current.imageCredit
+                ? `${imageKindLabel} · ${current.imageCredit.creator}`
+                : imageKindLabel}
+            </span>
+            {current.imageCredit?.licenseUrl ? (
+              <a
+                href={current.imageCredit.licenseUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {current.imageCredit.license} ↗
+              </a>
+            ) : (
+              <span>{current.imageCredit?.license ?? "RIGHTS-CLEARED IMAGE PENDING"}</span>
+            )}
           </div>
         </div>
         <motion.aside
@@ -159,12 +190,78 @@ export default function ImageLightbox({
               <span key={tag}>{tag}</span>
             ))}
           </div>
-          {current.source && (
-            <p className="detail-source">
-              Image / record: {current.source}. Captions distinguish documented
-              features from interpretation.
-            </p>
-          )}
+          <section className="detail-source" aria-label="Image attribution">
+            {current.imageCredit ? (
+              <>
+                <span className="detail-source-label">IMAGE CREDIT</span>
+                <p>
+                  {current.imageCredit.creator}, “{current.imageCredit.title}.”{" "}
+                  {current.imageCredit.sourceUrl && (
+                    <>
+                      <a
+                        href={current.imageCredit.sourceUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Source record ↗
+                      </a>
+                      {" · "}
+                    </>
+                  )}
+                  {current.imageCredit.licenseUrl ? (
+                    <>
+                      {rightsStatusPrefix}{" "}
+                      <a
+                        href={current.imageCredit.licenseUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {current.imageCredit.license}
+                      </a>
+                      .
+                    </>
+                  ) : (
+                    current.imageCredit.license
+                  )}
+                </p>
+                {current.imageCredit.originalFileUrl && (
+                  <p className="detail-source-note">
+                    Original file: {" "}
+                    <a
+                      href={current.imageCredit.originalFileUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Open source file ↗
+                    </a>
+                  </p>
+                )}
+                {current.imageCredit.modificationNote && (
+                  <p className="detail-source-note">
+                    {current.imageCredit.modificationNote}
+                  </p>
+                )}
+                {current.imageNote && (
+                  <p className="detail-source-note">{current.imageNote}</p>
+                )}
+                {current.source && current.source !== "Wikimedia Commons" && (
+                  <p className="detail-source-note">
+                    Collection record: {current.source}.
+                  </p>
+                )}
+              </>
+            ) : (
+              <>
+                <span className="detail-source-label">IMAGE NOTE</span>
+                <p>
+                  {current.imageNote ??
+                    (current.image
+                      ? "The local image could not be loaded."
+                      : "No locally displayed photograph has been selected for this record.")}
+                </p>
+              </>
+            )}
+          </section>
         </motion.aside>
       </div>
     </motion.div>

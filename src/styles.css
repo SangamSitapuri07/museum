@@ -945,11 +945,28 @@ button:disabled {
   right: 18px;
   bottom: 16px;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  color: #e8d9b6b8;
+  gap: 10px;
+  color: #e8d9b6d9;
   font-size: 7px;
   font-weight: 700;
-  letter-spacing: 0.17em;
+  letter-spacing: 0.13em;
+}
+.hero-image-credit-actions {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 10px;
+}
+.hero-image-caption a {
+  color: #f0dfba;
+  text-decoration: none;
+  border-bottom: 1px solid #e8d9b66b;
+  padding-bottom: 2px;
+}
+.hero-image-caption a:hover {
+  color: #fff6df;
+  border-bottom-color: currentColor;
 }
 .gallery-hero-copy {
   display: flex;
@@ -1161,6 +1178,21 @@ button:disabled {
   margin-top: 8px;
   font-size: 7px;
   letter-spacing: 0.22em;
+  text-align: center;
+}
+.placeholder-note {
+  max-width: 84%;
+  margin-top: 9px;
+  color: #a69a82;
+  font: 9px/1.45 Georgia, serif;
+  letter-spacing: 0;
+  text-align: center;
+}
+.image-placeholder-record .placeholder-word {
+  color: #cfb879;
+}
+.image-placeholder-unavailable .placeholder-word {
+  color: #cf8c6f;
 }
 .image-hover {
   position: absolute;
@@ -1920,6 +1952,14 @@ button:disabled {
 .lightbox-placeholder small {
   font-size: 7px;
   letter-spacing: 0.2em;
+  text-align: center;
+}
+.lightbox-placeholder p {
+  max-width: 80%;
+  margin: 0;
+  color: #a69a82;
+  font: 12px/1.5 Georgia, serif;
+  text-align: center;
 }
 .lightbox-arrow {
   position: absolute;
@@ -1952,10 +1992,21 @@ button:disabled {
   left: 20px;
   right: 20px;
   display: flex;
+  align-items: flex-end;
   justify-content: space-between;
-  color: #746b59;
+  gap: 10px;
+  color: #8d826d;
   font-size: 7px;
   letter-spacing: 0.13em;
+}
+.lightbox-image-caption a {
+  color: #cbb27a;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.lightbox-image-caption a:hover {
+  color: #f0d99f;
+  text-decoration: underline;
 }
 .lightbox-details {
   overflow-y: auto;
@@ -2079,10 +2130,30 @@ button:disabled {
 }
 .detail-source {
   margin: 18px 0 0;
-  color: #6f685b;
-  font:
-    9px/1.5 Georgia,
-    serif;
+  color: #8b806c;
+  font: 9px/1.5 Georgia, serif;
+  overflow-wrap: anywhere;
+}
+.detail-source-label {
+  display: block;
+  margin-bottom: 6px;
+  color: #b49a60;
+  font: 700 7px/1.4 Arial, sans-serif;
+  letter-spacing: 0.17em;
+}
+.detail-source p {
+  margin: 0;
+}
+.detail-source p + p {
+  margin-top: 6px;
+}
+.detail-source a {
+  color: #ccb477;
+  text-decoration-color: #b79b5b77;
+  text-underline-offset: 2px;
+}
+.detail-source a:hover {
+  color: #f0d99f;
 }
 .museum-game-shell {
   position: relative;

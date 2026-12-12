@@ -21,7 +21,18 @@ function checkModel(path: string) {
     availability.set(
       path,
       fetch(path, { method: "HEAD" })
-        .then((response) => response.ok)
+        .then((response) => {
+          const contentType = response.headers
+            .get("content-type")
+            ?.split(";")[0]
+            .trim()
+            .toLowerCase();
+          return (
+            response.ok &&
+            (contentType === "model/gltf-binary" ||
+              contentType === "application/octet-stream")
+          );
+        })
         .catch(() => false),
     );
   }

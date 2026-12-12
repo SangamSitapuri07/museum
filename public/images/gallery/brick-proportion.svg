@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Harappan brick proportion study</title>
+  <desc id="desc">An original schematic showing a brick with a reported height to width to length proportion of one to two to four.</desc>
+  <defs>
+    <linearGradient id="paper" x2="1" y2="1">
+      <stop stop-color="#eee3cd"/>
+      <stop offset="1" stop-color="#cbb995"/>
+    </linearGradient>
+    <linearGradient id="clay" x2="0" y2="1">
+      <stop stop-color="#ba8060"/>
+      <stop offset="1" stop-color="#8c523d"/>
+    </linearGradient>
+    <marker id="dim" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto-start-reverse">
+      <path d="M0 0 8 4 0 8z" fill="#53665a"/>
+    </marker>
+    <pattern id="grain" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 21.5H22" stroke="#7b684b" stroke-opacity=".08"/>
+      <circle cx="4" cy="6" r=".8" fill="#705f46" fill-opacity=".12"/>
+      <circle cx="17" cy="15" r=".6" fill="#705f46" fill-opacity=".1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="800" fill="url(#paper)"/>
+  <rect width="1200" height="800" fill="url(#grain)"/>
+  <path d="M62 72H1138M62 728H1138" stroke="#806d4e" stroke-opacity=".34"/>
+  <text x="78" y="53" fill="#594b39" font-family="Georgia,serif" font-size="18" letter-spacing="5">MATERIAL STUDY · FIRED BRICK</text>
+  <text x="1120" y="53" fill="#806d4e" font-family="Arial,sans-serif" font-size="12" letter-spacing="3" text-anchor="end">ILLUSTRATION · NOT A SPECIMEN</text>
+
+  <g stroke="#5d4032" stroke-width="3" stroke-linejoin="round">
+    <path d="M272 289 757 289 903 368 418 368Z" fill="#d69a71"/>
+    <path d="M272 289 418 368V500L272 421Z" fill="#9b5c44"/>
+    <path d="M418 368 903 368V500L418 500Z" fill="url(#clay)"/>
+    <path d="M903 368 757 289V421L903 500Z" fill="#774735"/>
+  </g>
+  <path d="M418 530H903" stroke="#53665a" stroke-width="2" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <path d="M272 448 411 523" stroke="#53665a" stroke-width="2" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <path d="M944 370V494" stroke="#53665a" stroke-width="2" marker-start="url(#dim)" marker-end="url(#dim)"/>
+  <rect x="605" y="543" width="112" height="34" rx="17" fill="#eee3cd" stroke="#978462"/>
+  <text x="661" y="566" fill="#4d4b3a" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" text-anchor="middle">4 UNITS</text>
+  <text x="305" y="515" fill="#4d4b3a" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" transform="rotate(28 305 515)">2 UNITS</text>
+  <text x="967" y="437" fill="#4d4b3a" font-family="Arial,sans-serif" font-size="14" letter-spacing="2" transform="rotate(90 967 437)">1 UNIT</text>
+
+  <text x="80" y="630" fill="#5d4b39" font-family="Georgia,serif" font-size="38">H : W : L  =  1 : 2 : 4</text>
+  <text x="82" y="672" fill="#72664f" font-family="Arial,sans-serif" font-size="14" letter-spacing="2">A COMMONLY REPORTED PROPORTION · VARIES BY SITE AND PERIOD</text>
+  <text x="1118" y="704" fill="#806d4e" font-family="Arial,sans-serif" font-size="11" letter-spacing="2" text-anchor="end">SCHEMATIC · NOT TO SCALE</text>
+</svg>

@@ -1,6 +1,8 @@
 node_modules/
 dist/
 coverage/
+/image-search/
+/qa/
 *.log
 .DS_Store
 .env

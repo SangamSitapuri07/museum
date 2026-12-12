@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { GALLERY_ITEMS, GALLERY_SECTIONS, type GalleryItem } from "../data";
+import { getImageCredit, MUSEUM_IMAGES } from "../imageCredits";
 import { useGalleryStore } from "../store";
 import ImageCard from "./ImageCard";
 import ImageLightbox from "./ImageLightbox";
@@ -32,6 +33,7 @@ function GalleryHero({
   items: GalleryItem[];
 }) {
   const [failed, setFailed] = useState(false);
+  const heroCredit = getImageCredit(MUSEUM_IMAGES.hero);
   const featured = items.slice(0, 3);
   return (
     <>
@@ -39,8 +41,8 @@ function GalleryHero({
         <div className="gallery-hero-image">
           {!failed && (
             <img
-              src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mohenjo-daro_Sindh.jpeg/1000px-Mohenjo-daro_Sindh.jpeg"
-              alt="Archaeological remains at Mohenjo-daro"
+              src={MUSEUM_IMAGES.hero}
+              alt="Panoramic view across excavated brick buildings at Mohenjo-daro"
               onError={() => setFailed(true)}
             />
           )}
@@ -53,8 +55,25 @@ function GalleryHero({
           )}
           <div className="hero-image-shade" />
           <div className="hero-image-caption">
-            <span>FIELD ARCHIVE · SINDH</span>
-            <span>01 — 06</span>
+            <span>
+              {failed
+                ? "MOHENJO-DARO · ARCHIVE IMAGE UNAVAILABLE"
+                : `MOHENJO-DARO · ${heroCredit?.creator ?? "FIELD ARCHIVE"}`}
+            </span>
+            {!failed && heroCredit && (
+              <span className="hero-image-credit-actions">
+                {heroCredit.sourceUrl && (
+                  <a href={heroCredit.sourceUrl} target="_blank" rel="noreferrer">
+                    SOURCE ↗
+                  </a>
+                )}
+                {heroCredit.licenseUrl && (
+                  <a href={heroCredit.licenseUrl} target="_blank" rel="noreferrer">
+                    {heroCredit.license}
+                  </a>
+                )}
+              </span>
+            )}
           </div>
         </div>
         <div className="gallery-hero-copy">
