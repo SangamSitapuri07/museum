@@ -5776,3 +5776,534 @@ button:disabled {
     font-size: 0;
   }
 }
+
+/* Drive GLB archive */
+.model-library-app {
+  background:
+    radial-gradient(ellipse at 18% 6%, rgba(131, 97, 42, 0.11), transparent 34%),
+    #171612;
+}
+.model-library-back {
+  min-height: 36px;
+  padding: 0 11px;
+  border: 1px solid rgba(208, 184, 126, 0.2);
+  color: #c8b990;
+  background: #ffffff05;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.model-library-back:hover {
+  border-color: rgba(208, 184, 126, 0.45);
+  color: #f0dfb5;
+  background: #ffffff0a;
+}
+.model-library-main {
+  min-height: 0;
+  flex: 1;
+  overflow-y: auto;
+  padding: clamp(26px, 4vw, 54px) clamp(18px, 5vw, 76px) 58px;
+  scrollbar-color: #6c5a39 #171612;
+}
+.model-library-intro,
+.model-library-layout,
+.model-missing-panel,
+.model-rights-footnote {
+  width: min(1480px, 100%);
+  margin-right: auto;
+  margin-left: auto;
+}
+.model-library-intro {
+  margin-bottom: 26px;
+}
+.model-library-intro h1 {
+  margin: 6px 0 7px;
+  color: #eee3cc;
+  font: 400 clamp(37px, 4.3vw, 56px)/1.05 "Cormorant Garamond Variable", Georgia, serif;
+  letter-spacing: -0.025em;
+}
+.model-library-intro h1 em {
+  color: #c8a45e;
+  font-weight: 400;
+}
+.model-library-intro > p:last-of-type {
+  max-width: 710px;
+  margin: 0;
+  color: #a59b88;
+  font: 15px/1.6 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-library-stats {
+  display: flex;
+  align-items: center;
+  gap: 23px;
+  margin-top: 22px;
+}
+.model-library-stats > i {
+  width: 1px;
+  height: 27px;
+  background: rgba(205, 176, 113, 0.22);
+}
+.model-library-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.model-library-stat small {
+  color: #786f5e;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+}
+.model-library-stat b {
+  color: #d6c59e;
+  font-size: 9px;
+  letter-spacing: 0.09em;
+}
+.model-library-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.58fr) minmax(270px, 0.72fr);
+  align-items: start;
+  gap: 21px;
+}
+.model-library-detail {
+  min-width: 0;
+  border: 1px solid rgba(205, 176, 113, 0.2);
+  background: #1c1a15;
+  box-shadow: 0 18px 46px #00000024;
+}
+.model-preview-shell {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(205, 176, 113, 0.16);
+  background: radial-gradient(ellipse at 50% 42%, #3c3427, #171612 76%);
+}
+.model-preview-toolbar {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+  left: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 17px;
+  color: #aa9871;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  pointer-events: none;
+}
+.model-preview-canvas {
+  height: clamp(310px, 37vw, 490px);
+}
+.model-preview-canvas canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+.model-preview-caption {
+  position: absolute;
+  bottom: 13px;
+  left: 17px;
+  display: flex;
+  gap: 8px;
+  color: #8d8065;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+  pointer-events: none;
+}
+.model-preview-caption i {
+  color: #cfb276;
+  font-style: normal;
+}
+.model-pending-preview {
+  height: clamp(310px, 37vw, 490px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #a89465;
+  text-align: center;
+  background:
+    linear-gradient(rgba(211, 185, 131, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(211, 185, 131, 0.025) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 44%, #30291d, #181611 72%);
+  background-size: 35px 35px, 35px 35px, auto;
+}
+.model-pending-preview > span {
+  font: 44px/1 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-pending-preview p,
+.model-pending-preview small {
+  margin: 0;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+.model-pending-preview small {
+  color: #736a57;
+  font-size: 7px;
+}
+.model-record {
+  padding: 21px 22px 23px;
+}
+.model-record-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 15px;
+}
+.model-record-title h2 {
+  margin: 5px 0 0;
+  color: #eadfc8;
+  font: 400 27px/1.08 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-download-link {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 34px;
+  padding: 0 11px;
+  border: 1px solid rgba(205, 176, 113, 0.42);
+  color: #e2cb93;
+  text-decoration: none;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+}
+.model-download-link:hover {
+  color: #1d190f;
+  background: #d5bb7b;
+}
+.model-record-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px 18px;
+  margin: 19px 0 15px;
+  padding: 15px 0;
+  border-top: 1px solid rgba(207, 178, 112, 0.15);
+  border-bottom: 1px solid rgba(207, 178, 112, 0.15);
+}
+.model-record-facts div {
+  min-width: 0;
+}
+.model-record-facts dt {
+  margin-bottom: 5px;
+  color: #817560;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.model-record-facts dd {
+  overflow-wrap: anywhere;
+  margin: 0;
+  color: #c5bba5;
+  font: 12px/1.4 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-record-facts dd a {
+  color: #d9bd78;
+}
+.model-record-note,
+.model-duplicate-note {
+  margin: 0 0 10px;
+  color: #9e9481;
+  font: 13px/1.55 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-duplicate-note {
+  color: #c5ae77;
+}
+.model-duplicate-note code,
+.model-missing-list code {
+  color: #d3c39d;
+  font: 10px/1.4 "Inter Variable", Inter, sans-serif;
+  overflow-wrap: anywhere;
+}
+.model-source-link {
+  display: inline-block;
+  margin-top: 4px;
+  color: #d1b775;
+  text-decoration: none;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+}
+.model-source-link:hover,
+.model-missing-list a:hover {
+  color: #f0d994;
+  text-decoration: underline;
+}
+.model-library-list {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  max-height: min(780px, calc(100vh - 190px));
+  overflow: hidden;
+  border: 1px solid rgba(205, 176, 113, 0.2);
+  background: #1c1a15;
+}
+.model-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 18px 17px 15px;
+  border-bottom: 1px solid rgba(205, 176, 113, 0.15);
+}
+.model-list-heading h2 {
+  margin: 4px 0 0;
+  color: #e4d8be;
+  font: 400 22px/1.1 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-list-heading > span {
+  color: #ab935f;
+  font: 20px "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-list-items {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-color: #5f5034 #1c1a15;
+}
+.model-list-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: 0;
+  border-bottom: 1px solid rgba(205, 176, 113, 0.09);
+  color: #a89e8c;
+  background: transparent;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.16s, color 0.16s;
+}
+.model-list-item:hover {
+  color: #e6d8b9;
+  background: #ffffff07;
+}
+.model-list-item.active {
+  color: #e4d6b4;
+  background: linear-gradient(90deg, rgba(197, 160, 86, 0.18), transparent);
+  box-shadow: inset 2px 0 #c9a866;
+}
+.model-list-item.pending .model-list-status {
+  color: #ca926d;
+}
+.model-list-index {
+  flex: 0 0 23px;
+  color: #716a5d;
+  font-size: 8px;
+  letter-spacing: 0.08em;
+}
+.model-list-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.model-list-copy b {
+  overflow: hidden;
+  color: inherit;
+  font: 13px/1.2 "Cormorant Garamond Variable", Georgia, serif;
+  text-overflow: ellipsis;
+}
+.model-list-copy small {
+  color: #777060;
+  font-size: 7px;
+  letter-spacing: 0.06em;
+}
+.model-list-status {
+  flex: 0 0 18px;
+  margin-left: auto;
+  color: #94a17b;
+  font-size: 12px;
+  text-align: center;
+}
+.model-missing-panel {
+  display: grid;
+  grid-template-columns: minmax(210px, 0.7fr) minmax(0, 1.3fr);
+  gap: 28px;
+  margin-top: 29px;
+  padding: 24px;
+  border: 1px solid rgba(205, 176, 113, 0.16);
+  background: linear-gradient(120deg, #242018, #1a1814 72%);
+}
+.model-missing-panel h2 {
+  margin: 6px 0 9px;
+  color: #e3d7be;
+  font: 400 27px/1.07 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-missing-panel > div:first-child > p:last-child {
+  margin: 0;
+  color: #9e9481;
+  font: 13px/1.55 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-missing-list {
+  display: flex;
+  flex-direction: column;
+}
+.model-missing-list article {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  padding: 2px 0 15px;
+}
+.model-missing-list article + article {
+  padding-top: 15px;
+  border-top: 1px solid rgba(205, 176, 113, 0.14);
+}
+.model-missing-list article > span {
+  padding-top: 2px;
+  color: #b3945a;
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+}
+.model-missing-list h3 {
+  margin: 0 0 6px;
+  color: #dccba8;
+  font: 17px/1.2 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-missing-list p {
+  margin: 0 0 7px;
+  color: #9d9380;
+  font: 12px/1.5 "Cormorant Garamond Variable", Georgia, serif;
+}
+.model-missing-list a {
+  color: #d1b775;
+  text-decoration: none;
+  font-size: 7px;
+  font-weight: 800;
+  letter-spacing: 0.11em;
+}
+.model-rights-footnote {
+  margin-top: 14px;
+  color: #746e60;
+  font: 11px/1.5 "Cormorant Garamond Variable", Georgia, serif;
+}
+@media (max-width: 1080px) {
+  .model-library-main {
+    padding-right: 24px;
+    padding-left: 24px;
+  }
+  .model-library-layout {
+    grid-template-columns: minmax(0, 1.3fr) minmax(245px, 0.8fr);
+    gap: 14px;
+  }
+  .model-record {
+    padding: 17px;
+  }
+  .model-record-title {
+    flex-direction: column;
+  }
+  .model-library-list {
+    max-height: min(700px, calc(100vh - 180px));
+  }
+}
+@media (max-width: 760px) {
+  .model-library-main {
+    padding: 23px 16px 38px;
+  }
+  .model-library-intro {
+    margin-bottom: 20px;
+  }
+  .model-library-intro h1 {
+    font-size: 40px;
+  }
+  .model-library-intro > p:last-of-type {
+    font-size: 13px;
+  }
+  .model-library-stats {
+    gap: 12px;
+    justify-content: space-between;
+  }
+  .model-library-stat small {
+    font-size: 6px;
+  }
+  .model-library-stat b {
+    font-size: 7px;
+  }
+  .model-library-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .model-preview-canvas,
+  .model-pending-preview {
+    height: min(67vw, 370px);
+    min-height: 270px;
+  }
+  .model-library-list {
+    max-height: 530px;
+  }
+  .model-missing-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 19px;
+  }
+}
+@media (max-width: 480px) {
+  .model-library-topbar {
+    gap: 6px;
+    padding-right: 8px;
+    padding-left: 10px;
+  }
+  .model-library-topbar .gallery-brand {
+    gap: 7px;
+  }
+  .model-library-topbar .brand-emblem {
+    width: 30px;
+    height: 30px;
+  }
+  .model-library-topbar .gallery-brand b {
+    font-size: 8px;
+  }
+  .model-library-topbar .gallery-brand small {
+    font-size: 6px;
+  }
+  .model-library-actions {
+    gap: 5px;
+  }
+  .model-library-back {
+    min-height: 32px;
+    padding: 0 6px;
+    font-size: 6px;
+    letter-spacing: 0.06em;
+  }
+  .model-library-actions .switch-3d {
+    height: 32px;
+    padding: 0 7px;
+    font-size: 6px;
+  }
+}
+@media (max-width: 360px) {
+  .model-library-topbar .gallery-brand small {
+    display: none;
+  }
+  .model-library-actions .switch-3d {
+    display: none;
+  }
+  .model-library-topbar .gallery-topbar-actions {
+    justify-self: end;
+  }
+  .model-library-stats {
+    gap: 8px;
+  }
+  .model-library-stats > i {
+    height: 22px;
+  }
+  .model-library-stat small {
+    font-size: 5px;
+  }
+  .model-library-stat b {
+    font-size: 6px;
+  }
+  .model-record-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 9px;
+  }
+}

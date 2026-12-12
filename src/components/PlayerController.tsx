@@ -3,6 +3,7 @@ import { useAnimations, useGLTF } from "@react-three/drei";
 import { useFrame, useThree } from "@react-three/fiber";
 import {
   CapsuleCollider,
+  CoefficientCombineRule,
   RigidBody,
   type RapierRigidBody,
 } from "@react-three/rapier";
@@ -306,8 +307,14 @@ export default function PlayerController() {
       angularDamping={5}
       colliders={false}
       canSleep={false}
+      ccd
     >
-      <CapsuleCollider args={[0.49, 0.37]} />
+      {/* A velocity-controlled visitor needs low friction to move freely on the floor. */}
+      <CapsuleCollider
+        args={[0.49, 0.37]}
+        friction={0}
+        frictionCombineRule={CoefficientCombineRule.Min}
+      />
       <group ref={meshRef}>
         <PlayerMesh />
       </group>

@@ -33,6 +33,9 @@ export interface ModelProvenance {
 export interface ArtifactData {
   id: string;
   model: string;
+  modelPath?: string;
+  modelCaption?: string;
+  modelNote?: string;
   modelProvenance?: ModelProvenance;
   position: [number, number, number];
   scale: number;
@@ -56,6 +59,10 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "pashupati-seal",
     model: "seal.glb",
+    modelPath: "drive/museum-generated-pashupati.glb",
+    modelCaption: "PROCEDURAL SYMBOLIC PLACEHOLDER · NOT A HISTORICAL SCAN",
+    modelNote:
+      "The Drive description identifies this as a simplified procedural placeholder, not a historical scan. “Pashupati” is a modern interpretation, not a translated Harappan name.",
     position: [-10, 0.84, -40],
     scale: 0.8,
     color: "#9b7950",
@@ -79,6 +86,22 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "unicorn-seal",
     model: "seal.glb",
+    modelPath: "drive/seal_from_the_indus_valley_civilization.glb",
+    modelCaption: "GENERIC INDUS SEAL MODEL · MOTIF NOT VERIFIED",
+    modelNote:
+      "The linked model is a generic Indus Valley seal; its motif is not verified as the single-horned animal shown in this object record.",
+    modelProvenance: {
+      creator: "Lomri",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/seal-from-the-indus-valley-civilization-4529c276b52a4b73902dff0bc1ef132f",
+      sourceTitle: "Seal from the Indus Valley Civilization",
+      notesUrl:
+        "https://sketchfab.com/3d-models/seal-from-the-indus-valley-civilization-4529c276b52a4b73902dff0bc1ef132f",
+      note:
+        "Generic seal model; the source record does not identify its motif. It should not be presented as a verified scan of this specific unicorn seal.",
+    },
     position: [-6, 0.84, -44],
     scale: 0.82,
     color: "#b19469",
@@ -102,6 +125,20 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "toy-cart",
     model: "toy_cart.glb",
+    modelPath: "drive/indus_valley_toy_cart.glb",
+    modelCaption: "DIGITAL MODEL · CC BY 4.0",
+    modelProvenance: {
+      creator: "Mily (MilySonaManohar)",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/indus-valley-toy-cart-379543b6b73444808f3768c16deddce0",
+      sourceTitle: "Indus Valley Toy Cart",
+      notesUrl:
+        "https://sketchfab.com/3d-models/indus-valley-toy-cart-379543b6b73444808f3768c16deddce0",
+      note:
+        "Drive model credited to Mily; the exhibit retains the archaeological uncertainties about the label “toy.”",
+    },
     position: [6, 0.84, -40],
     scale: 0.9,
     color: "#b76445",
@@ -125,6 +162,10 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "female-figurine",
     model: "mother_goddess.glb",
+    modelPath: "drive/museum-generated-figurine.glb",
+    modelCaption: "PROCEDURAL ILLUSTRATION · NOT A HISTORICAL SCAN",
+    modelNote:
+      "This bundled Drive file is described as a procedural illustrative reconstruction, not a historical scan. A separate 110 MB Mother Goddess reconstruction is still in Drive but could not be downloaded or bundled; see MODEL_ASSETS.md.",
     position: [10, 0.84, -44],
     scale: 0.9,
     color: "#c47b53",
@@ -148,6 +189,20 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "great-bath",
     model: "great_bath.glb",
+    modelPath: "drive/the_great_bath.glb",
+    modelCaption: "DIGITAL RECONSTRUCTION · NOT A SITE SURVEY",
+    modelProvenance: {
+      creator: "Aplis",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/the-great-bath-4796499b48e44d82b7286376c1d597cd",
+      sourceTitle: "The Great Bath",
+      notesUrl:
+        "https://sketchfab.com/3d-models/the-great-bath-4796499b48e44d82b7286376c1d597cd",
+      note:
+        "A downloadable digital model from Sketchfab. It is an interpretive model, not a measured archaeological site survey.",
+    },
     position: [-10, 0.84, -60],
     scale: 0.62,
     color: "#5e8d8d",
@@ -171,6 +226,10 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "harappan-brick",
     model: "pottery.glb",
+    modelPath: "drive/museum-generated-brick.glb",
+    modelCaption: "PROCEDURAL ILLUSTRATION · NOT A HISTORICAL SCAN",
+    modelNote:
+      "Drive metadata describes this brick as a procedural illustrative reconstruction, not a historical scan.",
     position: [-6, 0.84, -64],
     scale: 0.86,
     color: "#a9573a",
@@ -193,6 +252,22 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "red-torso",
     model: "red_torso.glb",
+    modelPath: "drive/red_jasper_male_torso__harappa___-_3d_model.glb",
+    modelCaption: "HIGH-DETAIL DIGITAL MODEL · SOURCE CREDIT BELOW",
+    modelNote:
+      "This source file is about 61.7 MB. The Sketchfab listing tags it as photogrammetry/scan, but the precise scan provenance should be checked on the creator's record.",
+    modelProvenance: {
+      creator: "naeemahmedrasheed",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/red-jasper-male-torso-harappa-3d-model-1bd44a715f6e41dd92f43ab80bbfc714",
+      sourceTitle: "Red Jasper Male Torso / Harappa",
+      notesUrl:
+        "https://sketchfab.com/3d-models/red-jasper-male-torso-harappa-3d-model-1bd44a715f6e41dd92f43ab80bbfc714",
+      note:
+        "Creator's 3D model of the Harappa red jasper torso. Credit the creator and link the source and license when reusing it.",
+    },
     position: [8, 0.84, -60],
     scale: 0.86,
     color: "#8d342f",
@@ -215,6 +290,22 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "painted-pottery",
     model: "pottery.glb",
+    modelPath: "drive/bronze_age_pot_nmk1b6s3.glb",
+    modelCaption: "BRONZE AGE VESSEL MODEL · SKETCHFAB STANDARD",
+    modelNote:
+      "The included file is titled “Bronze Age pot,” not a documented scan of this specific Harappan vessel. Its embedded Sketchfab Standard license is not a Creative Commons license; confirm redistribution rights before external reuse.",
+    modelProvenance: {
+      creator: "Igor Denisov (Digor)",
+      license: "Sketchfab Standard",
+      licenseUrl: "https://sketchfab.com/licenses",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/bronze-age-pot-nmk1b6s3-28ed39cdb95d462ea7e1b02c1fd719a7",
+      sourceTitle: "Bronze Age pot NMK1B6S3",
+      notesUrl:
+        "https://sketchfab.com/3d-models/bronze-age-pot-nmk1b6s3-28ed39cdb95d462ea7e1b02c1fd719a7",
+      note:
+        "Sketchfab Standard license metadata is embedded in the GLB; this is not a Creative Commons grant. Check the creator's terms before redistributing or using it outside this project.",
+    },
     position: [12, 0.84, -64],
     scale: 0.92,
     color: "#b75636",
@@ -237,17 +328,21 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "bearded-man",
     model: "priest_king.glb",
+    modelPath: "drive/priest_king_from_indus_valley_civilization.glb",
+    modelCaption: "INTERPRETIVE MODEL · NOT A VERIFIED SCAN",
+    modelNote:
+      "The Sketchfab creator describes this as an STL model. “Priest-King” is a modern label; the figure's role is not established.",
     modelProvenance: {
-      creator: "Jeremy Fritzhand",
+      creator: "parakrampandey04",
       license: "CC BY 4.0",
       licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
       sourceUrl:
-        "https://github.com/fritzhand/history-of-block-printing/blob/2423a7457ebec626b131d4f3472bb7d5d2265b17/assets/models/priest-king-draco.glb",
-      sourceTitle: "original GLB source file",
+        "https://sketchfab.com/3d-models/priest-king-from-indus-valley-civilization-7cc066bb3662415584b7b146bc4056af",
+      sourceTitle: "Priest King from Indus Valley Civilization",
       notesUrl:
-        "https://github.com/fritzhand/history-of-block-printing/blob/2423a7457ebec626b131d4f3472bb7d5d2265b17/3d/README.md",
+        "https://sketchfab.com/3d-models/priest-king-from-indus-valley-civilization-7cc066bb3662415584b7b146bc4056af",
       note:
-        "A measured, procedurally built interpretation based on published photographs and dimensions. It is not a 3D scan; proportions may vary by a few millimetres.",
+        "Sketchfab model by parakrampandey04. Credit the creator and link the source and license when reusing the model.",
     },
     position: [-8, 0.84, -78],
     scale: 0.84,
@@ -272,6 +367,22 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "mohenjo-model",
     model: "mohenjo_daro.glb",
+    modelPath: "drive/mohenjo-daro_indus_valley_civilization.glb",
+    modelCaption: "INTERPRETIVE CITY MODEL · NOT A SITE SURVEY",
+    modelNote:
+      "A simplified city model from Sketchfab; use it as an interpretation, not a measured reconstruction of the excavated site.",
+    modelProvenance: {
+      creator: "Chenzoss",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/mohenjo-daro-indus-valley-civilization-bec66dfa9b8b4dae9a9d7f3e56e2f6bc",
+      sourceTitle: "Mohenjo-Daro Indus Valley Civilization",
+      notesUrl:
+        "https://sketchfab.com/3d-models/mohenjo-daro-indus-valley-civilization-bec66dfa9b8b4dae9a9d7f3e56e2f6bc",
+      note:
+        "Interpretive city model by Chenzoss; it is not a measured site survey.",
+    },
     position: [8, 0.84, -78],
     scale: 0.62,
     color: "#70806b",
@@ -294,6 +405,9 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "dancing-girl",
     model: "dancing_girl.glb",
+    modelCaption: "PROCEDURAL DISPLAY MODEL · NOT A SCAN",
+    modelNote:
+      "No verified Dancing Girl GLB was found in Drive. The current figure is procedural; a candidate source is documented in MODEL_ASSETS.md and should be visually verified before being labeled as the famous bronze.",
     position: [4, 0.84, -94],
     scale: 0.94,
     color: "#b1813f",
@@ -317,6 +431,9 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "weight-set",
     model: "pottery.glb",
+    modelCaption: "PROCEDURAL CUBICAL DISPLAY SET · NOT A SCAN",
+    modelNote:
+      "No matching weights GLB was in Drive. These cubes are a small procedural illustration, not measured examples; the Harappa reference page linked in the model archive contains archaeological photographs.",
     position: [-4, 0.84, -94],
     scale: 0.92,
     color: "#77796f",

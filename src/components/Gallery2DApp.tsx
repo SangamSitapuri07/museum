@@ -7,6 +7,7 @@ import ImageCard from "./ImageCard";
 import ImageLightbox from "./ImageLightbox";
 import Timeline2D from "./Timeline2D";
 import SharedMap2D from "./SharedMap2D";
+import DriveModelLibrary from "./DriveModelLibrary";
 
 interface Props {
   initialView: "map" | "collection";
@@ -214,7 +215,7 @@ export default function Gallery2DApp({
   onOpen3D,
   onBackToModes,
 }: Props) {
-  const [view, setView] = useState<"map" | "collection">(initialView);
+  const [view, setView] = useState<"map" | "collection" | "models">(initialView);
   const activeSection = useGalleryStore((state) => state.activeSection);
   const searchQuery = useGalleryStore((state) => state.searchQuery);
   const setSearchQuery = useGalleryStore((state) => state.setSearchQuery);
@@ -321,6 +322,15 @@ export default function Gallery2DApp({
       />
     );
 
+  if (view === "models")
+    return (
+      <DriveModelLibrary
+        onBack={() => setView("collection")}
+        onOpen3D={onOpen3D}
+        onBackToModes={onBackToModes}
+      />
+    );
+
   return (
     <div className="gallery-app">
       <header className="gallery-topbar">
@@ -411,6 +421,18 @@ export default function Gallery2DApp({
               <span className="nav-icon">◷</span>
               <span>Timeline</span>
               <small>07</small>
+            </button>
+            <div className="sidebar-divider" />
+            <button
+              className="nav-item model-archive-nav"
+              onClick={() => {
+                setView("models");
+                setMobileNavOpen(false);
+              }}
+            >
+              <span className="nav-icon">◇</span>
+              <span>3D model archive</span>
+              <small>19</small>
             </button>
           </nav>
           <div className="sidebar-bottom">

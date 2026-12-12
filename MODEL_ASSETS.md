@@ -1,0 +1,59 @@
+# 3D model assets
+
+This project keeps the 19 GLB files retrieved from the connected Drive account under `public/models/drive/`. The interactive **3D model archive** lists each included file, lets visitors orbit a preview, and offers a local download. Two Drive duplicate pairs are retained with their original filenames. The oversized Mother Goddess file is listed as pending because it is 110,253,448 bytes and exceeded the Drive download connector's 100 MiB limit.
+
+Museum exhibit panels load the mapped Drive models when an object is opened; the walk-through pedestals continue to use the lightweight procedural meshes so that the existing navigation and wall-collision behavior is not burdened by large source models.
+
+## Rights and attribution
+
+An asset being present in Drive does not itself grant permission to redistribute it. Source records and license metadata available in each GLB are summarized here and in the archive. Before using files with no stated license in another public project, check who made them and obtain permission. The bronze-age pot GLB embeds Sketchfab Standard metadata rather than a Creative Commons license; check the model's terms before redistributing the standalone file. CC BY assets require attribution, a source link, and a license link; any changes must be indicated.
+
+| File | Source / attribution | License recorded | Notes |
+| --- | --- | --- | --- |
+| `bronze_age_pot_nmk1b6s3.glb` | [Igor Denisov (Digor), Bronze Age pot NMK1B6S3](https://sketchfab.com/3d-models/bronze-age-pot-nmk1b6s3-28ed39cdb95d462ea7e1b02c1fd719a7) | Sketchfab Standard | Not a documented scan of the exhibit vessel; confirm standalone redistribution rights. |
+| `galleries.glb` | No author/source embedded | Not stated | Exact duplicate of `model (1).glb`; original Drive filename retained. |
+| `grab3d-cozy-knight.glb` | [Grab3D Character Mixer](https://grab3d.com/tools/character-mixer/) | CC0 1.0 | Fantasy character, not an archaeological object. |
+| `indus_valley_toy_cart.glb` | [Mily, Indus Valley Toy Cart](https://sketchfab.com/3d-models/indus-valley-toy-cart-379543b6b73444808f3768c16deddce0) | CC BY 4.0 | The word “toy” is an interpretation; see the exhibit's uncertainty note. |
+| `model (1).glb` | No author/source embedded | Not stated | Exact duplicate of `galleries.glb`; original Drive filename retained. |
+| `model.glb` | No author/source embedded | Not stated | Three.js scene export with an animated `vaultDoor` node. |
+| `mohenjo-daro_indus_valley_civilization (1).glb` | [Chenzoss, Mohenjo-Daro Indus Valley Civilization](https://sketchfab.com/3d-models/mohenjo-daro-indus-valley-civilization-bec66dfa9b8b4dae9a9d7f3e56e2f6bc) | CC BY 4.0 | Exact duplicate of the next file; interpretive city model, not a measured site survey. |
+| `mohenjo-daro_indus_valley_civilization.glb` | [Chenzoss, Mohenjo-Daro Indus Valley Civilization](https://sketchfab.com/3d-models/mohenjo-daro-indus-valley-civilization-bec66dfa9b8b4dae9a9d7f3e56e2f6bc) | CC BY 4.0 | Interpretive city model, not a measured site survey. |
+| `museum-generated-brick.glb` | Museum project; procedural reconstruction (per Drive description) | Not stated | Illustration, not a historical scan. |
+| `museum-generated-figurine.glb` | Museum project; procedural reconstruction (per Drive description) | Not stated | Illustration, not a historical scan. |
+| `museum-generated-pashupati.glb` | Museum project; procedural symbolic placeholder (per Drive description) | Not stated | Not a historical scan; “Pashupati” is a modern interpretation. |
+| `museum-grand-hall.glb` | No author/source embedded | Not stated | Separate hall scene; not used as a replacement for the tested museum layout. |
+| `natural-history-museum.glb` | No author/source embedded | Not stated | Separate natural-history scene, not an Indus-period artifact. |
+| `priest_king_from_indus_valley_civilization.glb` | [parakrampandey04, Priest King from Indus Valley Civilization](https://sketchfab.com/3d-models/priest-king-from-indus-valley-civilization-7cc066bb3662415584b7b146bc4056af) | CC BY 4.0 | Creator describes an STL-derived model; “Priest-King” is a modern label and the figure's role is unknown. |
+| `red_jasper_male_torso__harappa___-_3d_model.glb` | [naeemahmedrasheed, Red Jasper Male Torso / Harappa](https://sketchfab.com/3d-models/red-jasper-male-torso-harappa-3d-model-1bd44a715f6e41dd92f43ab80bbfc714) | CC BY 4.0 | High-detail digital model; verify scan provenance on the creator's record. |
+| `seal_from_the_indus_valley_civilization.glb` | [Lomri, Seal from the Indus Valley Civilization](https://sketchfab.com/3d-models/seal-from-the-indus-valley-civilization-4529c276b52a4b73902dff0bc1ef132f) | CC BY 4.0 | Generic seal; the motif is not verified as the unicorn shown in the exhibit. |
+| `staircase.glb` | No author/source embedded | Not stated | Three.js scene export. |
+| `the_great_bath.glb` | [Aplis, The Great Bath](https://sketchfab.com/3d-models/the-great-bath-4796499b48e44d82b7286376c1d597cd) | CC BY 4.0 | Interpretive digital model, not a measured archaeological survey. |
+| `vault.glb` | No author/source embedded | Not stated | Three.js scene export. |
+
+CC BY 4.0: [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The public repository includes Drive files at the project owner's request, but no license is inferred for assets without embedded terms. Do not reuse or redistribute those files unless their rights are confirmed with the creator or rights holder.
+
+## Exhibit model matching
+
+Drive files used as object-panel sources:
+
+- Toy cart → `indus_valley_toy_cart.glb`
+- Female figurine → `museum-generated-figurine.glb` (placeholder illustration, not the oversized Mother Goddess model)
+- Great Bath → `the_great_bath.glb`
+- Standardized brick → `museum-generated-brick.glb` (placeholder illustration)
+- Red jasper torso → `red_jasper_male_torso__harappa___-_3d_model.glb`
+- Painted-pottery display → `bronze_age_pot_nmk1b6s3.glb` (the source model is not verified as this specific vessel)
+- Bearded-man bust → `priest_king_from_indus_valley_civilization.glb`
+- Mohenjo-daro city → `mohenjo-daro_indus_valley_civilization.glb`
+- Generic seal → `seal_from_the_indus_valley_civilization.glb`
+- Seated-figure placeholder → `museum-generated-pashupati.glb`
+
+The Dancing Girl and cubical-weight exhibits still use procedural display geometry because no verified matching GLB was available in the Drive downloads. Candidate pages and a reference link are listed below; the Dancing Girl pages are unverified and neither should be relabeled as the famous bronze without inspecting the downloaded model.
+
+- Mohenjo-daro figurine candidate, described as an Indus Valley sculpture; the Sketchfab page marks it CC BY 4.0 but does not identify it as the Dancing Girl: [Atheisthr4, Indus Valley Civilization Sculpture Mohenjodaro](https://sketchfab.com/3d-models/indus-valley-civilization-sculpture-mohenjodaro-8ecb3c4f72274cb7b7c96b2b2fb88001). Its viewer was too heavy to validate here; check whether download is enabled on the page.
+- A separate downloadable page titled “Dancing Girl,” not verified as the Harappan artifact: [planetrey, Dancing Girl](https://sketchfab.com/3d-models/dancing-girl-735d6e8ce4944aa89a394d749d5ab6dd) (CC BY 4.0 per the source page).
+- No verified downloadable cubical-weights GLB was found. The [Harappa weights reference](https://www.harappa.com/slide/weights-harappa) is an archaeological photo/reference page, not a 3D download.
+- Mother Goddess is present in Drive but not in this repository: [Sketchfab source page](https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb). The Drive copy is over the connector/GitHub file-size limit; send a compressed or optimized copy below 100 MiB to Drive if you want it bundled.
+
+## Updating the inventory
+
+When additional Drive files arrive, copy them to `public/models/drive/`, update `src/modelCatalog.ts` (file name, byte size, attribution and license), and map suitable models in `src/data.ts`. Keep the size and rights notes accurate, validate the GLB header, then run `npm run build` and `git diff --check`.

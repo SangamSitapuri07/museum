@@ -484,13 +484,12 @@ export function ArtifactPanel({
             />
           </Canvas>
           <div className="viewer-floor-caption">
-            {artifact.modelProvenance ? (
-              <>MEASURED INTERPRETATION <i>·</i> NOT A SCAN</>
-            ) : artifact.model === "seal.glb" ? (
-              <>PROCEDURAL SEAL STUDY <i>·</i> NOT AN ORIGINAL</>
-            ) : (
-              <>PROCEDURAL DISPLAY MESH <i>·</i> NOT A SCAN</>
-            )}
+            {artifact.modelCaption ??
+              (artifact.modelProvenance
+                ? "MEASURED INTERPRETATION · NOT A SCAN"
+                : artifact.model === "seal.glb"
+                  ? "PROCEDURAL SEAL STUDY · NOT AN ORIGINAL"
+                  : "PROCEDURAL DISPLAY MESH · NOT A SCAN")}
           </div>
         </div>
         <div className="artifact-details-scroll">
@@ -541,36 +540,37 @@ export function ArtifactPanel({
             <small>SELECTED READING</small>
             <p>{artifact.archaeologicalRef}</p>
           </section>
-          {artifact.modelProvenance && (
+          {(artifact.modelProvenance || artifact.modelNote) && (
             <section className="artifact-model-source">
-              <small>3D MODEL CREDIT · {artifact.modelProvenance.license}</small>
-              <p>{artifact.modelProvenance.note}</p>
-              <p>
-                Model by {artifact.modelProvenance.creator}.{" "}
-                <a
-                  href={artifact.modelProvenance.sourceUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {artifact.modelProvenance.sourceTitle}
-                </a>
-                {" · "}
-                <a
-                  href={artifact.modelProvenance.notesUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  build notes
-                </a>
-                {" · "}
-                <a
-                  href={artifact.modelProvenance.licenseUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {artifact.modelProvenance.license}
-                </a>
-              </p>
+              {artifact.modelProvenance && (
+                <>
+                  <small>3D MODEL CREDIT · {artifact.modelProvenance.license}</small>
+                  <p>{artifact.modelProvenance.note}</p>
+                  <p>
+                    Model by {artifact.modelProvenance.creator}.{" "}
+                    <a
+                      href={artifact.modelProvenance.sourceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {artifact.modelProvenance.sourceTitle}
+                    </a>
+                    {" · "}
+                    <a
+                      href={artifact.modelProvenance.licenseUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {artifact.modelProvenance.license}
+                    </a>
+                  </p>
+                </>
+              )}
+              {artifact.modelNote && (
+                <p>
+                  <b>MODEL NOTE · </b>{artifact.modelNote}
+                </p>
+              )}
             </section>
           )}
           <div className="artifact-detail-footer">

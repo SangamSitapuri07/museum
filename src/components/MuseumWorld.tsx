@@ -317,7 +317,8 @@ function Pedestal({
         />
       </mesh>
       <group ref={artifactRef} position={[0, 0.99, 0]}>
-        <OptionalArtifactModel artifact={artifact} />
+        {/* Keep the walk-through lightweight; the full Drive GLB loads on inspection. */}
+        <OptionalArtifactModel artifact={artifact} useSourceModel={false} />
       </group>
       <Html transform position={[0, 1.22, 0.64]} distanceFactor={8} center>
         <div className="artifact-world-label">

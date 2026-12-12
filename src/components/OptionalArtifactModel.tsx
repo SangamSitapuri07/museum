@@ -85,10 +85,13 @@ function LoadedModel({
 
 export default function OptionalArtifactModel({
   artifact,
+  useSourceModel = true,
 }: {
   artifact: ArtifactData;
+  useSourceModel?: boolean;
 }) {
-  const path = `${import.meta.env.BASE_URL}models/artifacts/${artifact.model}`;
+  const modelLocation = artifact.modelPath ?? `artifacts/${artifact.model}`;
+  const path = encodeURI(`${import.meta.env.BASE_URL}models/${modelLocation}`);
   const [available, setAvailable] = useState(false);
   const fallback = (
     <ArtifactMesh
@@ -99,6 +102,7 @@ export default function OptionalArtifactModel({
   );
 
   useEffect(() => {
+    if (!useSourceModel) return;
     let active = true;
     checkModel(path).then((exists) => {
       if (active) setAvailable(exists);
@@ -106,16 +110,19 @@ export default function OptionalArtifactModel({
     return () => {
       active = false;
     };
-  }, [path]);
+  }, [path, useSourceModel]);
 
-  if (!available) return fallback;
+  if (!useSourceModel || !available) return fallback;
   return (
     <ModelBoundary fallback={fallback}>
       <Suspense fallback={fallback}>
         <LoadedModel
           path={path}
           scale={artifact.scale}
-          faceFront={artifact.model === "priest_king.glb"}
+          faceFront={
+            artifact.model === "priest_king.glb" ||
+            artifact.modelPath?.includes("priest_king_from") === true
+          }
         />
       </Suspense>
     </ModelBoundary>
