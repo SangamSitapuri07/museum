@@ -80,15 +80,22 @@ function LoadedModel({
     clone.position.y -= normalizedBounds.min.y;
     return clone;
   }, [scene]);
-  return <primitive object={normalized} scale={scale} />;
+  // Scale a wrapper so React Three Fiber doesn't overwrite the normalized GLTF root scale.
+  return (
+    <group scale={scale}>
+      <primitive object={normalized} />
+    </group>
+  );
 }
 
 export default function OptionalArtifactModel({
   artifact,
   useSourceModel = true,
+  modelScaleOverride,
 }: {
   artifact: ArtifactData;
   useSourceModel?: boolean;
+  modelScaleOverride?: number;
 }) {
   const modelLocation = artifact.modelPath ?? `artifacts/${artifact.model}`;
   const path = encodeURI(`${import.meta.env.BASE_URL}models/${modelLocation}`);
@@ -118,7 +125,9 @@ export default function OptionalArtifactModel({
       <Suspense fallback={fallback}>
         <LoadedModel
           path={path}
-          scale={artifact.scale}
+          scale={
+            modelScaleOverride ?? artifact.sourceModelScale ?? artifact.scale
+          }
           faceFront={
             artifact.model === "priest_king.glb" ||
             artifact.modelPath?.includes("priest_king_from") === true

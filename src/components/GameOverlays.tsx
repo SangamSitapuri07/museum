@@ -473,7 +473,10 @@ export function ArtifactPanel({
               <meshStandardMaterial color="#2b251d" roughness={0.92} />
             </mesh>
             <group position={[0, -0.64, 0]}>
-              <OptionalArtifactModel artifact={artifact} />
+              <OptionalArtifactModel
+                artifact={artifact}
+                modelScaleOverride={artifact.scale}
+              />
             </group>
             <OrbitControls
               enablePan={false}

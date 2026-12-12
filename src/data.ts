@@ -39,6 +39,8 @@ export interface ArtifactData {
   modelProvenance?: ModelProvenance;
   position: [number, number, number];
   scale: number;
+  /** Additional scale for normalized source GLBs; fallback meshes keep `scale`. */
+  sourceModelScale?: number;
   color: string;
   meshType: MeshType;
   gallery: GalleryId;
@@ -218,6 +220,7 @@ export const ARTIFACTS: ArtifactData[] = [
     },
     position: [-10, 0.84, -60],
     scale: 0.62,
+    sourceModelScale: 0.42,
     color: "#5e8d8d",
     meshType: "great-bath",
     gallery: "city-plan",
@@ -321,6 +324,7 @@ export const ARTIFACTS: ArtifactData[] = [
     },
     position: [12, 0.84, -64],
     scale: 0.92,
+    sourceModelScale: 0.3,
     color: "#b75636",
     meshType: "pottery",
     gallery: "crafts",
@@ -359,6 +363,7 @@ export const ARTIFACTS: ArtifactData[] = [
     },
     position: [-8, 0.84, -78],
     scale: 0.84,
+    sourceModelScale: 0.25,
     color: "#80715d",
     meshType: "priest-king",
     gallery: "archaeology",
