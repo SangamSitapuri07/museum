@@ -179,8 +179,8 @@ function Pedestal({
           emissiveIntensity={near ? 0.28 : 0}
         />
       </mesh>
-      <mesh position={[0, 0.29, 0.59]}>
-        <boxGeometry args={[0.58, 0.045, 0.035]} />
+      <mesh position={[0, 0.29, 0.71]}>
+        <boxGeometry args={[0.66, 0.14, 0.035]} />
         <meshStandardMaterial
           color="#c6a762"
           metalness={0.45}
@@ -194,7 +194,7 @@ function Pedestal({
           useSourceModel={shouldLoadSourceModel}
         />
       </group>
-      <Html transform position={[0, 1.22, 0.64]} distanceFactor={8} center>
+      <Html transform position={[0, 0.29, 0.73]} distanceFactor={15} center>
         <div className="artifact-world-label">
           <b>{artifact.name}</b>
           <span>{artifact.period.split(",")[0]}</span>
