@@ -1,6 +1,6 @@
 # Blender-compatible museum models
 
-The museum is rendered with Three.js / React Three Fiber using real-time lighting, shadow maps and Rapier collisions. Walk-through pedestals keep lightweight procedural meshes; opening an object's detail panel loads its mapped source GLB when available. The 19 GLBs retrieved from Drive live in `drive/` and are browseable from the Gallery's **3D model archive**. See [`../../MODEL_ASSETS.md`](../../MODEL_ASSETS.md) for the complete inventory, source credits, rights notes and pending model requests.
+The museum is rendered with Three.js / React Three Fiber using real-time lighting, shadow maps and Rapier collisions. Walk-through pedestals keep lightweight procedural meshes; opening an object's detail panel loads its mapped source GLB when available. The 22 GLBs retrieved from Drive live in `drive/` and are browseable from the Gallery's **3D model archive**. See [`../../MODEL_ASSETS.md`](../../MODEL_ASSETS.md) for the complete inventory, source credits, rights notes and pending model requests.
 
 ## Existing optional models
 

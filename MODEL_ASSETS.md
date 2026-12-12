@@ -1,6 +1,6 @@
 # 3D model assets
 
-This project keeps the 19 GLB files retrieved from the connected Drive account under `public/models/drive/`. The interactive **3D model archive** lists each included file, lets visitors orbit a preview, and offers a local download. Two Drive duplicate pairs are retained with their original filenames. The oversized Mother Goddess file is listed as pending because it is 110,253,448 bytes and exceeded the Drive download connector's 100 MiB limit.
+This project keeps 22 bundled GLB files under `public/models/drive/` for the interactive **3D model archive**. Two Drive duplicate pairs are retained with their original filenames. The `mother-goddess-figurine-harappan-civilization` Drive folder contains a 58.4 MB GLB, byte-identical to the model in the 83.8 MB (about 80 MiB) ZIP. That AI-generated reconstruction was optimized to a 5.04 MB GLB and is now used in the female-figurine exhibit. The separate 110,253,448-byte standalone Drive copy remains listed as pending because it exceeds the connector's 100 MiB limit.
 
 Museum exhibit panels load the mapped Drive models when an object is opened; the walk-through pedestals continue to use the lightweight procedural meshes so that the existing navigation and wall-collision behavior is not burdened by large source models.
 
@@ -14,6 +14,8 @@ An asset being present in Drive does not itself grant permission to redistribute
 | `galleries.glb` | No author/source embedded | Not stated | Exact duplicate of `model (1).glb`; original Drive filename retained. |
 | `grab3d-cozy-knight.glb` | [Grab3D Character Mixer](https://grab3d.com/tools/character-mixer/) | CC0 1.0 | Fantasy character, not an archaeological object. |
 | `indus_valley_toy_cart.glb` | [Mily, Indus Valley Toy Cart](https://sketchfab.com/3d-models/indus-valley-toy-cart-379543b6b73444808f3768c16deddce0) | CC BY 4.0 | The word “toy” is an interpretation; see the exhibit's uncertainty note. |
+| `indus_valley_civilization_sculpture_mohenjodaro.glb` | [Atheisthr4, Indus Valley Civilization Sculpture Mohenjodaro](https://sketchfab.com/3d-models/indus-valley-civilization-sculpture-mohenjodaro-8ecb3c4f72274cb7b7c96b2b2fb88001) | CC BY 4.0 | Archive-only candidate; source describes a Mohenjo-Daro figurine but does not establish its exact identity or identify it as the famous bronze. Geometry Draco-compressed for web delivery; source metadata retained. |
+| `terracotta_animal_figurine.glb` | [Global Digital Heritage and GDH-Afrika, Terracotta animal figurine](https://sketchfab.com/3d-models/terracotta-animal-figurine-159fdf30baff4d9e97c21dbcee2ec74e) | CC BY 4.0 | Unknown provenience; creator suggests an ancient Mediterranean context. Comparative archive item only, not an Indus object. Geometry Draco-compressed for web delivery; source metadata retained. |
 | `model (1).glb` | No author/source embedded | Not stated | Exact duplicate of `galleries.glb`; original Drive filename retained. |
 | `model.glb` | No author/source embedded | Not stated | Three.js scene export with an animated `vaultDoor` node. |
 | `mohenjo-daro_indus_valley_civilization (1).glb` | [Chenzoss, Mohenjo-Daro Indus Valley Civilization](https://sketchfab.com/3d-models/mohenjo-daro-indus-valley-civilization-bec66dfa9b8b4dae9a9d7f3e56e2f6bc) | CC BY 4.0 | Exact duplicate of the next file; interpretive city model, not a measured site survey. |
@@ -21,6 +23,7 @@ An asset being present in Drive does not itself grant permission to redistribute
 | `museum-generated-brick.glb` | Museum project; procedural reconstruction (per Drive description) | Not stated | Illustration, not a historical scan. |
 | `museum-generated-figurine.glb` | Museum project; procedural reconstruction (per Drive description) | Not stated | Illustration, not a historical scan. |
 | `museum-generated-pashupati.glb` | Museum project; procedural symbolic placeholder (per Drive description) | Not stated | Not a historical scan; “Pashupati” is a modern interpretation. |
+| `mother_goddess_figurine_harappan_civilization_optimized.glb` | [naeemahmedrasheed, Mother Goddess Figurine, Harappan Civilization](https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb) | CC BY 4.0 | AI-generated reconstruction, not a scan of a particular object. Geometry Draco-compressed; textures resized from 4096px to 2048px and converted to WebP. |
 | `museum-grand-hall.glb` | No author/source embedded | Not stated | Separate hall scene; not used as a replacement for the tested museum layout. |
 | `natural-history-museum.glb` | No author/source embedded | Not stated | Separate natural-history scene, not an Indus-period artifact. |
 | `priest_king_from_indus_valley_civilization.glb` | [parakrampandey04, Priest King from Indus Valley Civilization](https://sketchfab.com/3d-models/priest-king-from-indus-valley-civilization-7cc066bb3662415584b7b146bc4056af) | CC BY 4.0 | Creator describes an STL-derived model; “Priest-King” is a modern label and the figure's role is unknown. |
@@ -37,7 +40,7 @@ CC BY 4.0: [Creative Commons Attribution 4.0 International](https://creativecomm
 Drive files used as object-panel sources:
 
 - Toy cart → `indus_valley_toy_cart.glb`
-- Female figurine → `museum-generated-figurine.glb` (placeholder illustration, not the oversized Mother Goddess model)
+- Female figurine → `mother_goddess_figurine_harappan_civilization_optimized.glb` (AI-generated reconstruction, not a scan of an individual object)
 - Great Bath → `the_great_bath.glb`
 - Standardized brick → `museum-generated-brick.glb` (placeholder illustration)
 - Red jasper torso → `red_jasper_male_torso__harappa___-_3d_model.glb`
@@ -47,12 +50,13 @@ Drive files used as object-panel sources:
 - Generic seal → `seal_from_the_indus_valley_civilization.glb`
 - Seated-figure placeholder → `museum-generated-pashupati.glb`
 
-The Dancing Girl and cubical-weight exhibits still use procedural display geometry because no verified matching GLB was available in the Drive downloads. Candidate pages and a reference link are listed below; the Dancing Girl pages are unverified and neither should be relabeled as the famous bronze without inspecting the downloaded model.
+The Dancing Girl and cubical-weight exhibits remain procedural: no verified matching GLB was available. The downloaded Atheisthr4 model is preserved in the archive as a separate, unverified Mohenjo-Daro figurine candidate; it is not attached to the Dancing Girl exhibit because the source does not establish the identity.
 
-- Mohenjo-daro figurine candidate, described as an Indus Valley sculpture and marked downloadable under CC BY 4.0; the creator does not identify it as the Dancing Girl: [Atheisthr4, Indus Valley Civilization Sculpture Mohenjodaro](https://sketchfab.com/3d-models/indus-valley-civilization-sculpture-mohenjodaro-8ecb3c4f72274cb7b7c96b2b2fb88001). Its viewer was too heavy to validate here; inspect the downloaded file before changing the exhibit label.
-- A separate downloadable page titled “Dancing Girl,” not verified as the Harappan artifact: [planetrey, Dancing Girl](https://sketchfab.com/3d-models/dancing-girl-735d6e8ce4944aa89a394d749d5ab6dd) (CC BY 4.0 per the source page).
-- No verified downloadable cubical-weights GLB was found. The [Harappa weights reference](https://www.harappa.com/slide/weights-harappa) is an archaeological photo/reference page, not a 3D download.
-- Mother Goddess is present in Drive but not in this repository: [Sketchfab source page](https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb). The Drive copy is over the connector/GitHub file-size limit; send a compressed or optimized copy below 100 MiB to Drive if you want it bundled.
+- An alternate downloadable page titled “Dancing Girl” is also not verified as the Harappan artifact: [planetrey, Dancing Girl](https://sketchfab.com/3d-models/dancing-girl-735d6e8ce4944aa89a394d749d5ab6dd) (CC BY 4.0 per the source page).
+- No verified downloadable cubical-weights GLB was found. The [Harappa weights reference](https://www.harappa.com/slide/weights-harappa) is an archaeological photo/reference page, not a 3D download. [Sketchfab's Harappa-tagged models](https://sketchfab.com/tags/harappa) are a broad search page only; no weight-specific download was verified.
+- The separate 110,253,448-byte standalone Mother Goddess GLB remains in Drive and is too large to bundle. The smaller GLB from the `mother-goddess-figurine-harappan-civilization` folder is included and mapped above; its bytes match the ZIP copy exactly. See the [Sketchfab source page](https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb) for attribution and CC BY 4.0 terms.
+
+The new terracotta animal figurine is a comparative archive item only: its creator describes an unknown-provenience object with a possible ancient Mediterranean context, so it is not mapped to a Harappan exhibit.
 
 ## Updating the inventory
 

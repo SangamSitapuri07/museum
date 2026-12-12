@@ -432,7 +432,7 @@ export default function Gallery2DApp({
             >
               <span className="nav-icon">◇</span>
               <span>3D model archive</span>
-              <small>19</small>
+              <small>22</small>
             </button>
           </nav>
           <div className="sidebar-bottom">

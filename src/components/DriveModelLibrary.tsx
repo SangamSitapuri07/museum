@@ -4,6 +4,9 @@ import { OrbitControls, useAnimations, useGLTF } from "@react-three/drei";
 import { Box3, Vector3 } from "three";
 import { DRIVE_MODEL_ASSETS, formatModelSize, type DriveModelAsset } from "../modelCatalog";
 
+// The two newly added cultural-heritage meshes use KHR_draco_mesh_compression.
+useGLTF.setDecoderPath(`${import.meta.env.BASE_URL}draco/`);
+
 interface Props {
   onBack: () => void;
   onOpen3D: () => void;
@@ -269,35 +272,26 @@ export default function DriveModelLibrary({
 
         <section className="model-missing-panel" aria-labelledby="missing-model-heading">
           <div>
-            <p className="eyebrow">REMAINING EXHIBIT FILES</p>
-            <h2 id="missing-model-heading">A couple of models still need a source.</h2>
+            <p className="eyebrow">OPEN MODEL REQUESTS</p>
+            <h2 id="missing-model-heading">Two exhibit models still need verification.</h2>
             <p>
-              The project keeps a procedural display model wherever no suitable
-              GLB is available. These are the open items from the exhibit list.
+              The extracted Mother Goddess reconstruction is now included with
+              attribution and clearly labeled as AI-generated, not a scan. The
+              items below remain unavailable or need a better-matched source.
             </p>
           </div>
           <div className="model-missing-list">
             <article>
               <span>01</span>
               <div>
-                <h3>Dancing Girl · <code>dancing_girl.glb</code></h3>
+                <h3>Dancing Girl · no verified exhibit model</h3>
                 <p>
-                  A downloadable, CC BY 4.0 candidate is described as an Indus
-                  Valley figurine from Mohenjo-daro, but the creator does not
-                  identify it as the famous Dancing Girl. Its viewer was too
-                  heavy to verify here; inspect the downloaded file before using
-                  that label.
-                </p>
-                <a
-                  href="https://sketchfab.com/3d-models/indus-valley-civilization-sculpture-mohenjodaro-8ecb3c4f72274cb7b7c96b2b2fb88001"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  CHECK MOHENJO-DARO FIGURINE CANDIDATE · CC BY 4.0 ↗
-                </a>
-                <p>
-                  Another downloadable page is titled “Dancing Girl,” but it
-                  does not establish that the model depicts the Harappan bronze.
+                  The bundled Atheisthr4 model is listed separately in this
+                  archive as a Mohenjo-daro figurine candidate, but the source
+                  does not identify it as the famous bronze. It is therefore not
+                  mapped to the exhibit. If you find a verified model of that
+                  object, upload it to Drive. This alternate “Dancing Girl” page
+                  is also not confirmed as the Harappan bronze.
                 </p>
                 <a
                   href="https://sketchfab.com/3d-models/dancing-girl-735d6e8ce4944aa89a394d749d5ab6dd"
@@ -311,12 +305,11 @@ export default function DriveModelLibrary({
             <article>
               <span>02</span>
               <div>
-                <h3>Cubical chert weights · no dedicated Drive GLB</h3>
+                <h3>Cubical chert weights · no matching Drive GLB</h3>
                 <p>
-                  The existing exhibit uses a small procedural set of cubes;
-                  there was no matching 3D file in the Drive inventory. The
-                  reference page has archaeological photos, not a downloadable
-                  3D model.
+                  The exhibit remains a procedural illustration. I could not
+                  verify a downloadable 3D weights model; this Harappa page is
+                  an archaeological photo reference, not a model download.
                 </p>
                 <a
                   href="https://www.harappa.com/slide/weights-harappa"
@@ -324,6 +317,17 @@ export default function DriveModelLibrary({
                   rel="noreferrer"
                 >
                   VIEW HARAPPA WEIGHT REFERENCE ↗
+                </a>
+                <p>
+                  You can also browse Sketchfab's Harappa-tagged models, but I
+                  have not verified a weight-specific download there.
+                </p>
+                <a
+                  href="https://sketchfab.com/tags/harappa"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  BROWSE SKETCHFAB HARAPPA MODELS ↗
                 </a>
               </div>
             </article>

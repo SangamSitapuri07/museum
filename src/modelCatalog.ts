@@ -79,6 +79,36 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
       "Mapped to the terracotta cart exhibit. Credit the creator and link this source and license when reusing the model.",
   },
   {
+    id: "mohenjo-figurine-candidate",
+    file: "indus_valley_civilization_sculpture_mohenjodaro.glb",
+    title: "Mohenjo-Daro figurine candidate",
+    category: "Objects",
+    sizeBytes: 2_481_112,
+    included: true,
+    creator: "Atheisthr4",
+    license: "CC BY 4.0",
+    licenseUrl: ccBy,
+    sourceUrl:
+      "https://sketchfab.com/3d-models/indus-valley-civilization-sculpture-mohenjodaro-8ecb3c4f72274cb7b7c96b2b2fb88001",
+    note:
+      "Archive-only candidate; not mapped to an exhibit because its exact identity is not verified. The source describes a figurine from Mohenjo-Daro but does not identify it as the famous Dancing Girl or establish it as a scan of that object. Geometry is Draco-compressed for web delivery; source metadata is preserved.",
+  },
+  {
+    id: "animal-figurine",
+    file: "terracotta_animal_figurine.glb",
+    title: "Terracotta animal figurine (comparative)",
+    category: "Comparative reference",
+    sizeBytes: 2_703_404,
+    included: true,
+    creator: "Global Digital Heritage and GDH-Afrika",
+    license: "CC BY 4.0",
+    licenseUrl: ccBy,
+    sourceUrl:
+      "https://sketchfab.com/3d-models/terracotta-animal-figurine-159fdf30baff4d9e97c21dbcee2ec74e",
+    note:
+      "The creator describes a handmade terracotta quadruped with unknown provenience and a possible ancient Mediterranean context. It is not an Indus artifact, so it remains in the archive as a comparative reference, not a Harappan exhibit model. Geometry is Draco-compressed for web delivery; source metadata is preserved.",
+  },
+  {
     id: "model-one",
     file: "model (1).glb",
     title: "Galleries scene export (duplicate)",
@@ -279,19 +309,34 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
       "Three.js GLTFExporter output. No author or license is embedded.",
   },
   {
-    id: "mother-goddess",
-    file: "mother_goddess_figurine_harappan_civilization.glb",
-    title: "Mother Goddess figurine reconstruction",
+    id: "mother-goddess-reconstruction",
+    file: "mother_goddess_figurine_harappan_civilization_optimized.glb",
+    title: "Mother Goddess figurine reconstruction (optimized)",
     category: "Objects",
-    sizeBytes: 110_253_448,
-    included: false,
-    creator: "naeemahmedrasheed (candidate source match)",
-    license: "CC BY 4.0 (source page)",
+    sizeBytes: 5_043_052,
+    included: true,
+    creator: "naeemahmedrasheed",
+    license: "CC BY 4.0",
     licenseUrl: ccBy,
     sourceUrl:
       "https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb",
     note:
-      "Present in Drive but not bundled: 110,253,448 bytes exceeds the connector's 100 MiB download cap and GitHub's 100 MB ordinary file limit. The Sketchfab record describes a reconstruction with interpretive details; provide a reduced/optimized copy under 100 MB to include it.",
+      "AI-generated reconstruction based on Harappan female figurine examples, not a scan of an individual object. The traditional “Mother Goddess” identification is debated. Downloaded from `mother-goddess-figurine-harappan-civilization/source`; SHA-256 verified byte-identical to the same GLB in the ZIP. Geometry Draco-compressed and 4096px textures resized to 2048px WebP for web delivery. Attribution and modification notes are embedded.",
+  },
+  {
+    id: "mother-goddess-original-large",
+    file: "mother_goddess_figurine_harappan_civilization.glb",
+    title: "Mother Goddess figurine reconstruction (original large Drive file)",
+    category: "Objects",
+    sizeBytes: 110_253_448,
+    included: false,
+    creator: "naeemahmedrasheed",
+    license: "CC BY 4.0",
+    licenseUrl: ccBy,
+    sourceUrl:
+      "https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb",
+    note:
+      "The original standalone Drive copy exceeds the connector's 100 MiB download cap and GitHub's 100 MB ordinary file limit. A separate ZIP-provided version of this reconstruction has been extracted, optimized, and bundled under mother_goddess_figurine_harappan_civilization_optimized.glb.",
   },
 ];
 

@@ -162,10 +162,23 @@ export const ARTIFACTS: ArtifactData[] = [
   {
     id: "female-figurine",
     model: "mother_goddess.glb",
-    modelPath: "drive/museum-generated-figurine.glb",
-    modelCaption: "PROCEDURAL ILLUSTRATION · NOT A HISTORICAL SCAN",
+    modelPath:
+      "drive/mother_goddess_figurine_harappan_civilization_optimized.glb",
+    modelCaption: "AI-GENERATED RECONSTRUCTION · NOT A SCAN · CC BY 4.0",
     modelNote:
-      "This bundled Drive file is described as a procedural illustrative reconstruction, not a historical scan. A separate 110 MB Mother Goddess reconstruction is still in Drive but could not be downloaded or bundled; see MODEL_ASSETS.md.",
+      "Sketchfab model by naeemahmedrasheed. This AI-generated reconstruction is based on Harappan female figurine examples; it is not a scan of an individual object. Geometry was Draco-compressed and 4096px textures resized to 2048px WebP for web delivery. The “Mother Goddess” identification remains debated.",
+    modelProvenance: {
+      creator: "naeemahmedrasheed",
+      license: "CC BY 4.0",
+      licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+      sourceUrl:
+        "https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb",
+      sourceTitle: "Mother Goddess Figurine, Harappan Civilization",
+      notesUrl:
+        "https://sketchfab.com/3d-models/mother-goddess-figurine-harappan-civilization-4e5bf5fbeb7b4904b351d7c92bc521eb",
+      note:
+        "AI-generated reconstruction by naeemahmedrasheed, based on Harappan female figurine examples; not a scan of an individual object. Geometry Draco-compressed and textures resized to 2048px WebP for web delivery.",
+    },
     position: [10, 0.84, -44],
     scale: 0.9,
     color: "#c47b53",
@@ -407,7 +420,7 @@ export const ARTIFACTS: ArtifactData[] = [
     model: "dancing_girl.glb",
     modelCaption: "PROCEDURAL DISPLAY MODEL · NOT A SCAN",
     modelNote:
-      "No verified Dancing Girl GLB was found in Drive. The current figure is procedural; a candidate source is documented in MODEL_ASSETS.md and should be visually verified before being labeled as the famous bronze.",
+      "No model verified as the Dancing Girl is currently mapped to this exhibit. A CC BY model titled “Indus Valley Civilization Sculpture Mohenjodaro” is included as a separate candidate in the 3D model archive; its source does not identify it as the famous bronze.",
     position: [4, 0.84, -94],
     scale: 0.94,
     color: "#b1813f",
