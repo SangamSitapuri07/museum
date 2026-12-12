@@ -196,8 +196,7 @@ function Pedestal({
       </group>
       <Html transform position={[0, 0.29, 0.73]} distanceFactor={15} center>
         <div className="artifact-world-label">
-          <b>{artifact.name}</b>
-          <span>{artifact.period.split(",")[0]}</span>
+          <b>{artifact.worldLabel}</b>
         </div>
       </Html>
       <pointLight

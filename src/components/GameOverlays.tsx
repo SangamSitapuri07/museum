@@ -432,6 +432,9 @@ export function ArtifactPanel({
     >
       <motion.div
         className="artifact-panel"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={`artifact-title-${artifact.id}`}
         initial={{ opacity: 0, y: 18, scale: 0.985 }}
         animate={{ opacity: 1, y: 0, scale: 1 }}
       >
@@ -500,7 +503,7 @@ export function ArtifactPanel({
             <p className="eyebrow">
               {artifact.gallery.replace("-", " ").toUpperCase()} · OBJECT FILE
             </p>
-            <h2>{artifact.name}</h2>
+            <h2 id={`artifact-title-${artifact.id}`}>{artifact.name}</h2>
             {artifact.alternateName && (
               <p className="artifact-alternate">{artifact.alternateName}</p>
             )}

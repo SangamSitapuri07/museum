@@ -999,20 +999,21 @@ button:disabled {
   margin: 16px 0 13px;
   color: #eee3ce;
   font:
-    500 clamp(33px, 4.1vw, 53px) / 1.02 "Cormorant Garamond Variable", Georgia,
-    serif;
+    800 clamp(33px, 4.1vw, 53px) / 1.08 "Inter Variable", Inter,
+    sans-serif;
   letter-spacing: -0.045em;
 }
 .gallery-hero-copy h1 em {
   color: #d6bd80;
-  font-style: italic;
+  font-style: normal;
+  font-weight: 800;
 }
 .gallery-hero-copy > p:not(.eyebrow) {
   max-width: 440px;
   color: #a49a87;
   font:
-    13px/1.68 "Cormorant Garamond Variable", Georgia,
-    serif;
+    500 15px/1.65 "Inter Variable", Inter,
+    sans-serif;
 }
 .text-link {
   align-self: flex-start;
@@ -6363,13 +6364,13 @@ button:disabled {
 }
 .mode-brand-copy strong {
   color: #312d25;
-  font: 700 9px/1.35 "Inter Variable", Inter, sans-serif;
+  font: 700 11px/1.35 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.17em;
 }
 .mode-brand-copy small {
   margin-top: 3px;
   color: #766d5e;
-  font: 600 7px/1.3 "Inter Variable", Inter, sans-serif;
+  font: 600 9px/1.3 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.16em;
 }
 .mode-masthead-meta {
@@ -6386,13 +6387,13 @@ button:disabled {
 }
 .mode-masthead-meta span {
   color: #786d5b;
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.18em;
 }
 .mode-masthead-meta strong {
   color: #363127;
-  font-size: 9px;
+  font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.1em;
 }
@@ -6413,7 +6414,7 @@ button:disabled {
   gap: 9px;
   margin: 0;
   color: #695e4d;
-  font: 700 8px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 700 10px/1.45 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.19em;
 }
 .mode-hero-kicker i {
@@ -6428,7 +6429,7 @@ button:disabled {
   align-items: flex-start;
   margin: 19px 0 18px;
   color: #29271f;
-  font: 500 clamp(64px, 8.2vw, 118px) / 0.78 "Cormorant Garamond Variable", Georgia, serif;
+  font: 800 clamp(72px, 8.4vw, 132px) / 0.92 "Inter Variable", Inter, sans-serif;
   letter-spacing: -0.055em;
 }
 .mode-hero-copy h1 em {
@@ -6440,7 +6441,7 @@ button:disabled {
   max-width: 510px;
   margin: 0;
   color: #5e584d;
-  font: 500 clamp(15px, 1.5vw, 18px) / 1.45 "Cormorant Garamond Variable", Georgia, serif;
+  font: 500 clamp(18px, 1.65vw, 21px) / 1.6 "Inter Variable", Inter, sans-serif;
 }
 .mode-hero-credit {
   display: flex;
@@ -6449,7 +6450,7 @@ button:disabled {
   gap: 10px;
   margin-top: 19px;
   color: #726858;
-  font: 700 7px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 700 9px/1.5 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.15em;
 }
 .mode-hero-credit i {
@@ -6476,12 +6477,12 @@ button:disabled {
   justify-content: space-between;
   gap: 12px;
   color: #766a57;
-  font: 700 7px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 700 9px/1.45 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.13em;
 }
 .mode-plan-north {
   color: #9c4937;
-  font-size: 8px;
+  font-size: 10px;
 }
 .mode-plan-north i {
   margin-left: 3px;
@@ -6522,18 +6523,18 @@ button:disabled {
 }
 .plan-label {
   fill: #746a59;
-  font: 6px "Inter Variable", Inter, sans-serif;
+  font: 8px "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.08em;
 }
 .plan-entrance-label {
   fill: #9c4937;
-  font: 700 7px "Inter Variable", Inter, sans-serif;
+  font: 700 9px "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.14em;
 }
 .mode-plan figcaption {
   padding-top: 8px;
   border-top: 1px solid rgba(73, 62, 46, 0.24);
-  font-size: 6px;
+  font-size: 8px;
   letter-spacing: 0.12em;
 }
 .mode-choice {
@@ -6550,19 +6551,19 @@ button:disabled {
 }
 .mode-section-label {
   color: #8b4938;
-  font: 700 7px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 700 9px/1.45 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.19em;
 }
 .mode-choice-heading h2 {
   margin: 3px 0 0;
   color: #302d25;
-  font: 500 clamp(20px, 2.2vw, 27px) / 1.05 "Cormorant Garamond Variable", Georgia, serif;
+  font: 700 clamp(25px, 2.5vw, 34px) / 1.2 "Inter Variable", Inter, sans-serif;
 }
 .mode-choice-heading > p {
   max-width: 270px;
   margin: 0;
   color: #756d60;
-  font: 500 11px/1.4 "Cormorant Garamond Variable", Georgia, serif;
+  font: 500 14px/1.55 "Inter Variable", Inter, sans-serif;
   text-align: right;
 }
 .mode-options {
@@ -6573,7 +6574,7 @@ button:disabled {
 }
 .mode-option {
   min-width: 0;
-  min-height: 146px;
+  min-height: 172px;
   display: grid;
   grid-template-columns: 26px minmax(0, 1fr) 52px 30px;
   align-items: center;
@@ -6602,7 +6603,7 @@ button:disabled {
   align-self: start;
   padding-top: 2px;
   color: #9c4937;
-  font: 500 18px/1 "Cormorant Garamond Variable", Georgia, serif;
+  font: 700 20px/1.1 "Inter Variable", Inter, sans-serif;
 }
 .mode-option-collection .mode-option-number {
   color: #476675;
@@ -6615,7 +6616,7 @@ button:disabled {
 }
 .mode-option-kicker {
   color: #746a59;
-  font: 700 7px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 700 9px/1.45 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.17em;
 }
 .mode-option-collection .mode-option-kicker {
@@ -6624,14 +6625,14 @@ button:disabled {
 .mode-option-copy strong {
   margin-top: 3px;
   color: #302d25;
-  font: 500 clamp(23px, 2.5vw, 32px)/1.06 "Cormorant Garamond Variable", Georgia, serif;
+  font: 700 clamp(27px, 2.75vw, 36px)/1.15 "Inter Variable", Inter, sans-serif;
   letter-spacing: -0.02em;
 }
 .mode-option-description {
   max-width: 390px;
   margin-top: 6px;
   color: #625c51;
-  font: 500 11px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 500 14px/1.5 "Inter Variable", Inter, sans-serif;
 }
 .mode-option-action {
   display: inline-flex;
@@ -6641,7 +6642,7 @@ button:disabled {
   padding-bottom: 3px;
   border-bottom: 1px solid rgba(156, 73, 55, 0.45);
   color: #873d2d;
-  font: 700 7px/1.3 "Inter Variable", Inter, sans-serif;
+  font: 700 9px/1.4 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.13em;
 }
 .mode-option-collection .mode-option-action {
@@ -6700,44 +6701,37 @@ button:disabled {
   gap: 14px;
   margin: 14px auto 0;
   color: #797164;
-  font: 700 6px/1.4 "Inter Variable", Inter, sans-serif;
+  font: 700 8px/1.5 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.12em;
 }
 .mode-entry-footer p {
   margin: 0;
   color: #746c60;
-  font: 500 10px/1.4 "Cormorant Garamond Variable", Georgia, serif;
+  font: 500 13px/1.55 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0;
   text-align: center;
 }
 
-/* Artifact names sit directly on the brass identification plate. */
+/* Keep the brass model plaques to concise, readable object names. */
 .artifact-world-label {
   width: 156px;
   display: flex;
-  flex-direction: column;
-  gap: 1px;
+  justify-content: center;
   padding: 0;
   border: 0;
   color: #33271a;
   background: transparent;
   text-align: center;
   box-shadow: none;
-  line-height: 1;
+  line-height: 1.08;
   pointer-events: none;
   user-select: none;
 }
 .artifact-world-label b {
   color: #33271a;
-  font: 700 8px/1.02 "Cormorant Garamond Variable", Georgia, serif;
+  font: 700 9px/1.12 "Inter Variable", Inter, sans-serif;
   letter-spacing: 0.025em;
   text-wrap: balance;
-}
-.artifact-world-label span {
-  color: #5b472d;
-  font: 600 5.5px/1.05 "Inter Variable", Inter, sans-serif;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
 }
 
 @media (max-width: 900px) {
@@ -6750,7 +6744,7 @@ button:disabled {
     gap: 28px;
   }
   .mode-hero-copy h1 {
-    font-size: clamp(60px, 8.5vw, 86px);
+    font-size: clamp(68px, 8.5vw, 94px);
   }
   .mode-option {
     grid-template-columns: 22px minmax(0, 1fr) 42px 28px;
@@ -6785,21 +6779,21 @@ button:disabled {
   }
   .mode-brand-copy strong {
     max-width: 230px;
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.13em;
   }
   .mode-brand-copy small {
-    font-size: 6px;
+    font-size: 7px;
   }
   .mode-masthead-meta {
     gap: 3px;
     padding-left: 10px;
   }
   .mode-masthead-meta span {
-    font-size: 6px;
+    font-size: 7.5px;
   }
   .mode-masthead-meta strong {
-    font-size: 7px;
+    font-size: 8px;
     letter-spacing: 0.05em;
   }
   .mode-hero-layout {
@@ -6809,21 +6803,21 @@ button:disabled {
   }
   .mode-hero-copy h1 {
     margin: 16px 0 14px;
-    font-size: clamp(58px, 13vw, 82px);
-    line-height: 0.8;
+    font-size: clamp(64px, 14vw, 88px);
+    line-height: 0.92;
   }
   .mode-hero-copy h1 em {
     padding-left: 27px;
   }
   .mode-hero-description {
     max-width: 460px;
-    font-size: 16px;
+    font-size: 18px;
   }
   .mode-hero-credit {
     margin-top: 13px;
   }
   .mode-plan {
-    width: min(100%, 330px);
+    width: min(100%, 360px);
     padding: 10px 14px 9px;
   }
   .mode-choice-heading {
@@ -6839,7 +6833,7 @@ button:disabled {
     grid-template-columns: minmax(0, 1fr);
   }
   .mode-option {
-    min-height: 128px;
+    min-height: 156px;
     grid-template-columns: 23px minmax(0, 1fr) 40px 28px;
     gap: 11px;
     padding: 15px 11px;
@@ -6849,10 +6843,10 @@ button:disabled {
     border-left: 0;
   }
   .mode-option-copy strong {
-    font-size: 25px;
+    font-size: 28px;
   }
   .mode-option-description {
-    font-size: 10px;
+    font-size: 13px;
   }
   .mode-option-symbol,
   .mode-option-symbol svg {
@@ -6879,13 +6873,13 @@ button:disabled {
   }
   .mode-brand-copy strong {
     max-width: 165px;
-    font-size: 6px;
+    font-size: 7px;
   }
   .mode-masthead-meta {
     padding-left: 7px;
   }
   .mode-masthead-meta strong {
-    font-size: 6px;
+    font-size: 7px;
   }
   .mode-option {
     grid-template-columns: 19px minmax(0, 1fr) 30px 25px;
@@ -6972,9 +6966,10 @@ button:disabled {
   font-weight: 700;
 }
 .gallery-app .gallery-hero-copy > p:not(.eyebrow) {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 500;
-  line-height: 1.58;
+  line-height: 1.65;
+  color: #c4bba8;
 }
 .gallery-app .text-link {
   font-size: 9px;
@@ -7313,65 +7308,170 @@ button:disabled {
   font-size: 8px;
   font-weight: 600;
 }
+/* Artifact inspection panel: stronger hierarchy and comfortably readable copy. */
+.artifact-panel {
+  width: min(1220px, 100%);
+  height: min(760px, calc(100vh - 40px));
+  grid-template-columns: minmax(340px, 0.92fr) minmax(480px, 1.08fr);
+  border-radius: 4px;
+  background: linear-gradient(135deg, #211e18, #191713 58%);
+  box-shadow: 0 30px 100px #000000a3;
+}
+.artifact-panel-close {
+  top: 16px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  color: #e1c67f;
+  background: #14120fe8;
+  font-size: 27px;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+.artifact-panel-close:hover {
+  color: #17140e;
+  background: #e1c67f;
+  transform: rotate(90deg);
+}
 .artifact-panel .viewer-hud,
 .artifact-panel .viewer-floor-caption {
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 700;
+}
+.artifact-panel .viewer-floor-caption {
+  max-width: calc(100% - 44px);
+  line-height: 1.4;
+}
+.artifact-panel .artifact-details-scroll {
+  padding: 48px 40px 32px;
+  background: linear-gradient(180deg, rgba(39, 34, 25, 0.5), rgba(25, 23, 19, 0.96));
 }
 .artifact-panel .artifact-detail-header .eyebrow {
-  font-size: 8px;
+  font-size: 9px;
+  letter-spacing: 0.18em;
 }
 .artifact-panel .artifact-detail-header h2 {
-  font-size: 32px;
-  font-weight: 500;
+  margin: 12px 0 8px;
+  font-size: clamp(34px, 3vw, 42px);
+  font-weight: 700;
+  line-height: 1.03;
+  font-family: "Inter Variable", Inter, sans-serif;
 }
 .artifact-panel .artifact-alternate {
-  font-size: 12px;
+  display: inline-block;
+  max-width: 100%;
+  margin: 2px 0 0;
+  padding: 7px 10px;
+  border: 1px solid rgba(207, 178, 112, 0.18);
+  color: #b9aa8b;
+  background: rgba(255, 255, 255, 0.025);
+  font-size: 15px;
   font-weight: 500;
+  line-height: 1.4;
+  font-family: "Inter Variable", Inter, sans-serif;
+}
+.artifact-panel .artifact-meta-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 11px;
+  margin: 26px 0 24px;
+  padding: 0;
+  border: 0;
+}
+.artifact-panel .artifact-meta-grid div {
+  gap: 7px;
+  min-height: 76px;
+  padding: 12px 13px;
+  border: 1px solid rgba(207, 178, 112, 0.15);
+  background: rgba(255, 255, 255, 0.025);
 }
 .artifact-panel .artifact-meta-grid small,
-.artifact-panel .artifact-source small {
-  font-size: 7px;
-  font-weight: 700;
-}
+.artifact-panel .artifact-source small,
 .artifact-panel .artifact-model-source small {
-  font-size: 8px;
+  color: #b09a6a;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 9px;
   font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.35;
 }
 .artifact-panel .artifact-meta-grid b {
-  font-size: 11px;
+  color: #e0d5bf;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 14px;
   font-weight: 500;
   line-height: 1.45;
 }
-.artifact-panel .artifact-info-section p {
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.55;
-}
-.artifact-panel .artifact-model-source p {
-  font-size: 11px;
-  font-weight: 500;
-  line-height: 1.55;
-}
-.artifact-panel .artifact-source p {
-  font-size: 10px;
-  font-weight: 500;
-  line-height: 1.55;
+.artifact-panel .artifact-info-section {
+  margin: 24px 0;
 }
 .artifact-panel .artifact-info-section h3 {
-  font-size: 16px;
-  font-weight: 500;
+  margin-bottom: 8px;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.25;
+  font-family: "Inter Variable", Inter, sans-serif;
+}
+.artifact-panel .artifact-info-section p {
+  color: #c4bbab;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.65;
+}
+.artifact-panel .artifact-uncertainty {
+  margin-top: 25px;
+  padding: 17px 18px;
+  border-color: rgba(204, 134, 83, 0.3);
+  background: linear-gradient(120deg, rgba(180, 96, 52, 0.09), rgba(180, 96, 52, 0.035));
+}
+.artifact-panel .artifact-uncertainty h3 {
+  color: #e0a072;
+  font-size: 20px;
+}
+.artifact-panel .artifact-uncertainty h3 span {
+  margin-right: 5px;
+  font-size: 14px;
+}
+.artifact-panel .artifact-source {
+  margin: 24px 0;
+  padding-top: 16px;
+  border-top-color: rgba(207, 178, 112, 0.18);
+}
+.artifact-panel .artifact-source p {
+  margin-top: 7px;
+  color: #aaa08e;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+}
+.artifact-panel .artifact-model-source {
+  margin-top: 24px;
+  padding: 16px 17px;
+}
+.artifact-panel .artifact-model-source p {
+  color: #c0b59f;
+  font-family: "Inter Variable", Inter, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 .artifact-panel .artifact-detail-footer {
-  font-size: 7px;
+  margin-top: 26px;
+  padding-top: 17px;
+  font-size: 9px;
   font-weight: 700;
+  letter-spacing: 0.1em;
 }
 .artifact-panel .artifact-detail-footer button {
-  font-size: 8px;
+  font-size: 10px;
   font-weight: 700;
 }
 .artifact-panel .artifact-detail-footer b {
-  font-size: 7px;
+  font-size: 9px;
   font-weight: 600;
 }
 
@@ -7674,5 +7774,75 @@ button:disabled {
 @media (max-width: 360px) {
   .model-library-app .model-library-stat small {
     font-size: 6px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .artifact-panel {
+    grid-template-columns: minmax(280px, 0.8fr) minmax(360px, 1.2fr);
+  }
+  .artifact-panel .artifact-details-scroll {
+    padding: 42px 24px 28px;
+  }
+  .artifact-panel .artifact-detail-header h2 {
+    font-size: 34px;
+  }
+}
+
+@media (max-width: 760px) {
+  .artifact-panel {
+    width: 100%;
+    height: 100%;
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(220px, 38vh) 1fr;
+    overflow-y: auto;
+    border: 0;
+    border-radius: 0;
+  }
+  .artifact-panel .artifact-viewer {
+    border-right: 0;
+    border-bottom: 1px solid rgba(205, 176, 112, 0.16);
+  }
+  .artifact-panel .artifact-details-scroll {
+    overflow: visible;
+    padding: 30px 22px 36px;
+  }
+  .artifact-panel .artifact-detail-header h2 {
+    font-size: 32px;
+  }
+  .artifact-panel .viewer-hud {
+    top: 12px;
+    left: 12px;
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .artifact-panel .artifact-meta-grid {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .artifact-panel .artifact-meta-grid div {
+    min-height: 0;
+    padding: 11px 12px;
+  }
+  .artifact-panel .artifact-details-scroll {
+    padding: 27px 18px 36px;
+  }
+  .artifact-panel .artifact-detail-header h2 {
+    font-size: 30px;
+  }
+  .artifact-panel .artifact-info-section p {
+    font-size: 14px;
+  }
+  .artifact-panel .artifact-source p,
+  .artifact-panel .artifact-model-source p {
+    font-size: 12px;
+  }
+  .artifact-panel .artifact-panel-close {
+    top: 12px;
+    right: 12px;
+    width: 40px;
+    height: 40px;
   }
 }

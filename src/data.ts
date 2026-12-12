@@ -45,6 +45,7 @@ export interface ArtifactData {
   meshType: MeshType;
   gallery: GalleryId;
   name: string;
+  worldLabel: string;
   alternateName?: string;
   period: string;
   material: string;
@@ -60,6 +61,7 @@ export interface ArtifactData {
 export const ARTIFACTS: ArtifactData[] = [
   {
     id: "pashupati-seal",
+    worldLabel: "Seated Figure Seal",
     model: "seal.glb",
     modelPath: "drive/museum-generated-pashupati.glb",
     modelCaption: "PROCEDURAL SYMBOLIC PLACEHOLDER · NOT A HISTORICAL SCAN",
@@ -87,6 +89,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "unicorn-seal",
+    worldLabel: "Horned Animal Seal",
     model: "seal.glb",
     modelPath: "drive/seal_from_the_indus_valley_civilization.glb",
     modelCaption: "GENERIC INDUS SEAL MODEL · MOTIF NOT VERIFIED",
@@ -126,6 +129,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "toy-cart",
+    worldLabel: "Terracotta Cart",
     model: "toy_cart.glb",
     modelPath: "drive/indus_valley_toy_cart.glb",
     modelCaption: "DIGITAL MODEL · CC BY 4.0",
@@ -163,6 +167,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "female-figurine",
+    worldLabel: "Female Figurine",
     model: "mother_goddess.glb",
     modelPath:
       "drive/mother_goddess_figurine_harappan_civilization_optimized.glb",
@@ -203,6 +208,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "great-bath",
+    worldLabel: "Great Bath",
     model: "great_bath.glb",
     modelPath: "drive/the_great_bath.glb",
     modelCaption: "DIGITAL RECONSTRUCTION · NOT A SITE SURVEY",
@@ -220,7 +226,7 @@ export const ARTIFACTS: ArtifactData[] = [
     },
     position: [-10, 0.84, -60],
     scale: 0.62,
-    sourceModelScale: 0.5,
+    sourceModelScale: 0.56,
     color: "#5e8d8d",
     meshType: "great-bath",
     gallery: "city-plan",
@@ -241,6 +247,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "harappan-brick",
+    worldLabel: "Fired Brick",
     model: "pottery.glb",
     modelPath: "drive/museum-generated-brick.glb",
     modelCaption: "PROCEDURAL ILLUSTRATION · NOT A HISTORICAL SCAN",
@@ -267,6 +274,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "red-torso",
+    worldLabel: "Jasper Torso",
     model: "red_torso.glb",
     modelPath: "drive/red_jasper_male_torso__harappa___-_3d_model.glb",
     modelCaption: "HIGH-DETAIL DIGITAL MODEL · SOURCE CREDIT BELOW",
@@ -305,6 +313,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "painted-pottery",
+    worldLabel: "Painted Vessel",
     model: "pottery.glb",
     modelPath: "drive/bronze_age_pot_nmk1b6s3.glb",
     modelCaption: "BRONZE AGE VESSEL MODEL · SKETCHFAB STANDARD",
@@ -324,7 +333,7 @@ export const ARTIFACTS: ArtifactData[] = [
     },
     position: [12, 0.84, -64],
     scale: 0.92,
-    sourceModelScale: 0.36,
+    sourceModelScale: 0.4,
     color: "#b75636",
     meshType: "pottery",
     gallery: "crafts",
@@ -344,6 +353,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "bearded-man",
+    worldLabel: "Bearded Bust",
     model: "priest_king.glb",
     modelPath: "drive/priest_king_from_indus_valley_civilization.glb",
     modelCaption: "INTERPRETIVE MODEL · NOT A VERIFIED SCAN",
@@ -363,7 +373,7 @@ export const ARTIFACTS: ArtifactData[] = [
     },
     position: [-8, 0.84, -78],
     scale: 0.84,
-    sourceModelScale: 0.31,
+    sourceModelScale: 0.34,
     color: "#80715d",
     meshType: "priest-king",
     gallery: "archaeology",
@@ -384,6 +394,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "mohenjo-model",
+    worldLabel: "City Model",
     model: "mohenjo_daro.glb",
     modelPath: "drive/mohenjo-daro_indus_valley_civilization.glb",
     modelCaption: "INTERPRETIVE CITY MODEL · NOT A SITE SURVEY",
@@ -422,6 +433,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "dancing-girl",
+    worldLabel: "Bronze Figurine",
     model: "dancing_girl.glb",
     modelCaption: "PROCEDURAL DISPLAY MODEL · NOT A SCAN",
     modelNote:
@@ -448,6 +460,7 @@ export const ARTIFACTS: ArtifactData[] = [
   },
   {
     id: "weight-set",
+    worldLabel: "Chert Weights",
     model: "pottery.glb",
     modelCaption: "PROCEDURAL CUBICAL DISPLAY SET · NOT A SCAN",
     modelNote:
