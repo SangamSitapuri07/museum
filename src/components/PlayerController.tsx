@@ -34,7 +34,7 @@ const dampAngle = (
   return current + difference * (1 - Math.exp(-lambda * delta));
 };
 
-const VISITOR_MODEL_URL = "/models/characters/multidao_20.glb";
+const VISITOR_MODEL_URL = `${import.meta.env.BASE_URL}models/drive/grab3d-cozy-knight.glb`;
 
 function PlayerMesh() {
   const avatarRoot = useRef<Group>(null);
@@ -43,7 +43,7 @@ function PlayerMesh() {
   const cameraMode = usePlayerStore((state) => state.cameraMode);
   const moving = usePlayerStore((state) => state.isMoving);
   const running = usePlayerStore((state) => state.isRunning);
-  const animationName = moving ? (running ? "correr" : "andar") : "parado";
+  const animationName = moving ? (running ? "run" : "walk") : "idle";
 
   useEffect(() => {
     scene.traverse((object) => {
@@ -66,8 +66,8 @@ function PlayerMesh() {
   return (
     <group
       ref={avatarRoot}
-      position={[0, -0.87, 0]}
-      scale={1.05}
+      position={[0, -0.88, 0]}
+      scale={1.4}
       visible={cameraMode === "tpp"}
     >
       <primitive object={scene} />

@@ -44,9 +44,9 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     sizeBytes: 193_744,
     included: true,
     creator: "Not embedded in the GLB",
-    license: "Not stated",
+    license: "Owner-confirmed project use; exact terms not embedded",
     note:
-      "Three.js GLTFExporter output. No author or license is embedded. Exact duplicate of model (1).glb; kept as a separate Drive file.",
+      "Drive-supplied architecture export; the project owner confirms licensed use for this museum. Creator and exact license terms are not embedded. Its floor and wall pieces are used in the walk-through. Exact duplicate of model (1).glb; kept as a separate Drive file.",
     duplicateOf: "model (1).glb",
   },
   {
@@ -61,7 +61,7 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     licenseUrl: "https://creativecommons.org/publicdomain/zero/1.0/",
     sourceUrl: "https://grab3d.com/tools/character-mixer/",
     note:
-      "A fantasy character asset, not a Harappan artifact. It has five animation clips and is included in the archive rather than the historical exhibits.",
+      "Active stylized visitor avatar in the 3D walk-through. It is a fantasy knight, not a historical Harappan person or artifact. The embedded metadata declares CC0 1.0 and provides five clips: idle, walk, run, wave and jump.",
   },
   {
     id: "toy-cart",
@@ -208,9 +208,10 @@ export const DRIVE_MODEL_ASSETS: DriveModelAsset[] = [
     sizeBytes: 240_800,
     included: true,
     creator: "Not embedded in the GLB",
-    license: "Not stated",
+    license: "Owner-confirmed project use; exact terms not embedded",
     note:
-      "A 3D hall export (about 22.5 × 10.4 × 30.5 source units). No author or license is embedded; preserved in the archive, not substituted for the tested museum layout.",
+      "Drive-supplied hall export (about 22.5 × 10.4 × 30.5 source units); the project owner confirms licensed use for this museum. Creator and exact license terms are not embedded. Selected dome, roof and colonnade pieces form the atrium canopy; the solid facade is omitted so the walk-through remains open.",
+
   },
   {
     id: "natural-history-museum",

@@ -1,6 +1,6 @@
 # Blender-compatible museum models
 
-The museum is rendered with Three.js / React Three Fiber using real-time lighting, shadow maps and Rapier collisions. The 3D walk-through streams mapped source GLBs for the visitor's current gallery and nearby pedestals, using lightweight procedural fallbacks elsewhere; opening an object's detail panel also loads its mapped source GLB when available. The 22 GLBs retrieved from Drive live in `drive/` and are browseable from the Gallery's **3D model archive**. See [`../../MODEL_ASSETS.md`](../../MODEL_ASSETS.md) for the complete inventory, source credits, rights notes and pending model requests.
+The museum is rendered with Three.js / React Three Fiber using real-time lighting, shadow maps and Rapier collisions. The 3D walk-through uses `drive/galleries.glb` floor and wall components for its interior and selected `drive/museum-grand-hall.glb` roof/dome/portico components for the atrium canopy. It streams mapped artifact GLBs for the visitor's current gallery and nearby pedestals, using lightweight procedural fallbacks elsewhere; opening an object's detail panel also loads its mapped source GLB when available. The 22 GLBs retrieved from Drive live in `drive/` and are browseable from the Gallery's **3D model archive**. See [`../../MODEL_ASSETS.md`](../../MODEL_ASSETS.md) for the complete inventory, source credits, rights notes and pending model requests.
 
 ## Existing optional models
 
@@ -10,9 +10,8 @@ The museum is rendered with Three.js / React Three Fiber using real-time lightin
 
 ## Player avatar
 
-- `characters/multidao_20.glb` — Crowd 20 from **Scitizia: people**, a low-poly, retro 32-bit collection by Kayquer. This fictional character wears a green jacket, beige shirt, jeans and sneakers. The catalog lists 1,166 triangles and a standing height of 1.685 m. It uses the pack’s shared 19-bone humanoid rig and carries ten looping clips; the game selects `parado` (idle), `andar` (walk) and `correr` (run) to match visitor movement.
-- The source declares the collection **CC0 1.0 Universal**. The model is pinned to source commit [`6b06065b84e0c363e6240922830fc1f3d36131c2`](https://github.com/kayquer/scitizia-pessoas-64/tree/6b06065b84e0c363e6240922830fc1f3d36131c2); the exact GLB is available [at that revision](https://github.com/kayquer/scitizia-pessoas-64/blob/6b06065b84e0c363e6240922830fc1f3d36131c2/modelos/multidao_20.glb). A local copy of the license is included at `characters/LICENSE`. Courtesy credit: *Crowd 20 from Scitizia: people by Kayquer, CC0 1.0.*
-- This is a contemporary visitor avatar for navigation, not a depiction of an ancient Harappan person or historical dress.
+- `drive/grab3d-cozy-knight.glb` — the active stylized visitor avatar. It is a fantasy knight with a cape, sword and shield, not a historical Harappan person or an archaeological artifact. The GLB metadata identifies Grab3D Character Mixer as its source, declares **CC0 1.0**, and includes five clips; the walk-through selects `idle`, `walk` and `run` to match movement.
+- `characters/multidao_20.glb` remains bundled as an optional CC0 asset, but it is no longer the active visitor. The older model is Crowd 20 from **Scitizia: people** by Kayquer; its source commit, license copy and attribution details remain in the file and `characters/LICENSE`.
 
 The Priest-King model is compressed with `KHR_draco_mesh_compression`. Its decoder is served locally from `public/draco/` so model loading does not depend on a third-party decoder host. Those decoder files are the glTF-targeted Draco decoder shipped with Three.js and are licensed under the Apache License 2.0; see [Google Draco](https://github.com/google/draco).
 

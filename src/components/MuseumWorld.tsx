@@ -1,244 +1,110 @@
-import { useMemo, useRef } from "react";
+import { Suspense, useMemo, useRef } from "react";
 import { Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { CuboidCollider, RigidBody } from "@react-three/rapier";
 import { BufferGeometry, Float32BufferAttribute, Group } from "three";
 import { ARTIFACTS, GALLERY_SECTIONS, type ArtifactData } from "../data";
+import {
+  MUSEUM_HORIZONTAL_WALLS,
+  MUSEUM_INTERIOR_BOUNDS,
+  MUSEUM_SIDE_PARTITIONS,
+  type WallGap,
+} from "../museumInteriorLayout";
 import { roomAtPosition } from "../museumMap";
 import { useGameStore, useMuseumStore } from "../store";
 import EntranceGate from "./EntranceGate";
+import MuseumArchitecture from "./MuseumArchitecture";
 import OptionalArtifactModel from "./OptionalArtifactModel";
 import TicketCounterMesh from "./TicketCounterMesh";
 
-function FixedBlock({
-  position,
-  size,
-  color,
-  roughness = 0.9,
-  metalness = 0,
-  castShadow = true,
-  receiveShadow = true,
-}: {
-  position: [number, number, number];
-  size: [number, number, number];
-  color: string;
-  roughness?: number;
-  metalness?: number;
-  castShadow?: boolean;
-  receiveShadow?: boolean;
-}) {
-  return (
-    <RigidBody type="fixed" position={position} colliders={false}>
-      <mesh castShadow={castShadow} receiveShadow={receiveShadow}>
-        <boxGeometry args={size} />
-        <meshStandardMaterial
-          color={color}
-          roughness={roughness}
-          metalness={metalness}
-        />
-      </mesh>
-      <CuboidCollider args={[size[0] / 2, size[1] / 2, size[2] / 2]} />
-    </RigidBody>
-  );
+function horizontalWallSegments(gaps: readonly WallGap[]) {
+  const segments: { center: number; width: number }[] = [];
+  let edge: number = MUSEUM_INTERIOR_BOUNDS.minX;
+  [...gaps]
+    .sort((a, b) => a[0] - b[0])
+    .forEach(([start, end]) => {
+      if (start > edge)
+        segments.push({ center: (edge + start) / 2, width: start - edge });
+      edge = Math.max(edge, end);
+    });
+  if (edge < MUSEUM_INTERIOR_BOUNDS.maxX)
+    segments.push({
+      center: (edge + MUSEUM_INTERIOR_BOUNDS.maxX) / 2,
+      width: MUSEUM_INTERIOR_BOUNDS.maxX - edge,
+    });
+  return segments;
 }
 
-function Floor() {
+function MuseumCollision() {
+  const halfHeight = MUSEUM_INTERIOR_BOUNDS.wallHeight / 2;
+  const halfWallThickness = MUSEUM_INTERIOR_BOUNDS.wallThickness / 2;
+  const partitionSegments = MUSEUM_SIDE_PARTITIONS.flatMap((partition) => {
+    const minZ = Math.min(partition.startZ, partition.endZ);
+    const maxZ = Math.max(partition.startZ, partition.endZ);
+    const gapStart = partition.doorZ - partition.gap / 2;
+    const gapEnd = partition.doorZ + partition.gap / 2;
+    return [
+      [minZ, gapStart],
+      [gapEnd, maxZ],
+    ]
+      .filter(([start, end]) => end > start)
+      .map(([start, end]) => ({
+        centerZ: (start + end) / 2,
+        length: end - start,
+      }));
+  });
+
   return (
-    <group>
-      <RigidBody type="fixed" position={[0, -0.25, -32]} colliders={false}>
-        <mesh receiveShadow>
-          <boxGeometry args={[120, 0.5, 180]} />
-          <meshStandardMaterial color="#9b8b6e" roughness={0.98} />
-        </mesh>
+    <>
+      <RigidBody
+        type="fixed"
+        position={[0, -0.25, -32]}
+        colliders={false}
+      >
         <CuboidCollider args={[60, 0.25, 90]} />
       </RigidBody>
-      <mesh position={[0, 0.012, 11]} receiveShadow>
-        <boxGeometry args={[42, 0.024, 30]} />
-        <meshStandardMaterial color="#b3a080" roughness={0.95} />
-      </mesh>
-      <mesh position={[0, 0.022, 3]} receiveShadow>
-        <boxGeometry args={[5.4, 0.025, 30]} />
-        <meshStandardMaterial color="#c3aa78" roughness={0.9} />
-      </mesh>
-      {[
-        { z: -23.5, color: "#a88c69" },
-        { z: -43.5, color: "#9e8769" },
-        { z: -62, color: "#a48c70" },
-        { z: -81, color: "#9d866c" },
-        { z: -100, color: "#a58a6b" },
-      ].map((zone) => (
-        <mesh key={zone.z} position={[0, 0.012, zone.z]} receiveShadow>
-          <boxGeometry args={[40, 0.025, 19]} />
-          <meshStandardMaterial color={zone.color} roughness={0.94} />
-        </mesh>
-      ))}
-      {Array.from({ length: 12 }, (_, index) => (
-        <mesh key={index} position={[-5.5 + index, 0.04, 10.7]}>
-          <boxGeometry args={[0.035, 0.012, 28]} />
-          <meshStandardMaterial color="#8b7659" roughness={0.9} />
-        </mesh>
-      ))}
-      {[-10, -6, -2, 2, 6, 10].map((x) => (
-        <mesh key={x} position={[x, 0.03, 4]}>
-          <boxGeometry args={[0.035, 0.012, 18]} />
-          <meshStandardMaterial color="#b6945a" roughness={0.8} />
-        </mesh>
-      ))}
-    </group>
-  );
-}
-
-function HorizontalWall({ z, gaps }: { z: number; gaps: [number, number][] }) {
-  const sorted = [...gaps].sort((a, b) => a[0] - b[0]);
-  const segments: { center: number; width: number }[] = [];
-  let edge = -20;
-  sorted.forEach(([start, end]) => {
-    if (start > edge)
-      segments.push({ center: (edge + start) / 2, width: start - edge });
-    edge = end;
-  });
-  if (edge < 20) segments.push({ center: (edge + 20) / 2, width: 20 - edge });
-  return (
-    <group>
-      {segments.map((segment, index) => (
-        <FixedBlock
-          key={index}
-          position={[segment.center, 3.1, z]}
-          size={[segment.width, 6.2, 0.48]}
-          color="#9e6649"
-        />
-      ))}
-      {gaps.map(([start, end], index) => (
-        <FixedBlock
-          key={`lintel-${index}`}
-          position={[(start + end) / 2, 5.75, z]}
-          size={[end - start, 0.72, 0.54]}
-          color="#704a37"
-        />
-      ))}
-      <mesh position={[0, 6.45, z]} castShadow>
-        <boxGeometry args={[40.4, 0.22, 0.64]} />
-        <meshStandardMaterial
-          color="#d0ad69"
-          roughness={0.65}
-          metalness={0.12}
-        />
-      </mesh>
-    </group>
-  );
-}
-
-function SidePartition({
-  startZ,
-  endZ,
-  doorZ,
-}: {
-  startZ: number;
-  endZ: number;
-  doorZ: number;
-}) {
-  const gap = 4.4;
-  const firstLength = startZ - (doorZ + gap / 2);
-  const secondLength = doorZ - gap / 2 - endZ;
-  return (
-    <group>
-      {firstLength > 0 && (
-        <FixedBlock
-          position={[0, 3.1, (startZ + doorZ + gap / 2) / 2]}
-          size={[0.46, 6.2, firstLength]}
-          color="#9e6649"
-        />
-      )}
-      {secondLength > 0 && (
-        <FixedBlock
-          position={[0, 3.1, (doorZ - gap / 2 + endZ) / 2]}
-          size={[0.46, 6.2, secondLength]}
-          color="#9e6649"
-        />
-      )}
-      <FixedBlock
-        position={[0, 5.76, doorZ]}
-        size={[0.52, 0.72, gap]}
-        color="#704a37"
-      />
-    </group>
-  );
-}
-
-function Walls() {
-  return (
-    <group>
-      <FixedBlock
-        position={[-20.1, 3.1, -59]}
-        size={[0.6, 6.2, 104]}
-        color="#8e6048"
-      />
-      <FixedBlock
-        position={[20.1, 3.1, -59]}
-        size={[0.6, 6.2, 104]}
-        color="#8e6048"
-      />
-      <HorizontalWall z={0} gaps={[[-2.15, 2.15]]} />
-      <HorizontalWall z={-12} gaps={[[-2.4, 2.4]]} />
-      <HorizontalWall
-        z={-35}
-        gaps={[
-          [-13, -9],
-          [9, 13],
-        ]}
-      />
-      <HorizontalWall
-        z={-52}
-        gaps={[
-          [-13, -9],
-          [9, 13],
-        ]}
-      />
-      <HorizontalWall z={-72} gaps={[[-2.6, 2.6]]} />
-      <HorizontalWall z={-90} gaps={[[-2.6, 2.6]]} />
-      <HorizontalWall z={-111} gaps={[]} />
-      <SidePartition startZ={-35} endZ={-52} doorZ={-43.5} />
-      <SidePartition startZ={-52} endZ={-72} doorZ={-62} />
-      {[-35, -52, -72, -90].map((z) => (
-        <mesh key={`frieze-${z}`} position={[0, 6.77, z]}>
-          <boxGeometry args={[40.5, 0.18, 0.7]} />
-          <meshStandardMaterial
-            color="#c39d5c"
-            roughness={0.6}
-            metalness={0.12}
+      <RigidBody type="fixed" colliders={false}>
+        {[-20.1, 20.1].map((x) => (
+          <CuboidCollider
+            key={`outer-${x}`}
+            position={[x, halfHeight, -59]}
+            args={[0.3, halfHeight, 52]}
           />
-        </mesh>
-      ))}
-      {[-18, -25, -29, -39, -47, -57, -67, -77, -85, -96, -105].map(
-        (z, index) => (
-          <group key={`column-${z}`}>
-            {[-19.3, 19.3].map((x) => (
-              <group key={x} position={[x, 0, z]}>
-                <mesh position={[0, 0.18, 0]} castShadow>
-                  <boxGeometry args={[1.18, 0.34, 1.18]} />
-                  <meshStandardMaterial color="#6e513d" roughness={0.9} />
-                </mesh>
-                <mesh position={[0, 3.05, 0]} castShadow receiveShadow>
-                  <boxGeometry args={[0.68, 5.72, 0.68]} />
-                  <meshStandardMaterial
-                    color={index % 2 ? "#a46c4a" : "#ae7652"}
-                    roughness={0.85}
-                  />
-                </mesh>
-                <mesh position={[0, 5.98, 0]} castShadow>
-                  <boxGeometry args={[0.92, 0.26, 0.92]} />
-                  <meshStandardMaterial
-                    color="#d0ad69"
-                    roughness={0.6}
-                    metalness={0.1}
-                  />
-                </mesh>
-              </group>
+        ))}
+        {MUSEUM_HORIZONTAL_WALLS.map((wall) => (
+          <group key={`horizontal-${wall.z}`}>
+            {horizontalWallSegments(wall.gaps).map((segment, index) => (
+              <CuboidCollider
+                key={`segment-${index}`}
+                position={[segment.center, halfHeight, wall.z]}
+                args={[segment.width / 2, halfHeight, halfWallThickness]}
+              />
+            ))}
+            {wall.gaps.map(([start, end], index) => (
+              <CuboidCollider
+                key={`header-${index}`}
+                position={[(start + end) / 2, 5.76, wall.z]}
+                args={[(end - start) / 2, 0.36, halfWallThickness]}
+              />
             ))}
           </group>
-        ),
-      )}
-    </group>
+        ))}
+        {partitionSegments.map((segment, index) => (
+          <CuboidCollider
+            key={`partition-${index}`}
+            position={[0, halfHeight, segment.centerZ]}
+            args={[0.23, halfHeight, segment.length / 2]}
+          />
+        ))}
+        {MUSEUM_SIDE_PARTITIONS.map((partition) => (
+          <CuboidCollider
+            key={`partition-header-${partition.doorZ}`}
+            position={[0, 5.76, partition.doorZ]}
+            args={[0.26, 0.36, partition.gap / 2]}
+          />
+        ))}
+      </RigidBody>
+    </>
   );
 }
 
@@ -351,54 +217,6 @@ function Pedestal({
   );
 }
 
-function CounterCourtyard() {
-  return (
-    <group>
-      {[-15, 15].map((x) => (
-        <group key={x} position={[x, 0, 8]}>
-          <mesh position={[0, 2.2, 0]} castShadow>
-            <cylinderGeometry args={[0.16, 0.24, 4.4, 8]} />
-            <meshStandardMaterial color="#9b5e42" roughness={0.88} />
-          </mesh>
-          <mesh position={[0, 4.45, 0]} castShadow>
-            <coneGeometry args={[1.25, 1.6, 8]} />
-            <meshStandardMaterial color="#6d7651" roughness={0.92} />
-          </mesh>
-          <mesh position={[0, 5.05, 0]} castShadow>
-            <coneGeometry args={[0.86, 1.2, 8]} />
-            <meshStandardMaterial color="#7e875b" roughness={0.9} />
-          </mesh>
-          <mesh position={[0, 0.22, 0]} castShadow>
-            <cylinderGeometry args={[0.62, 0.74, 0.44, 8]} />
-            <meshStandardMaterial color="#78654b" roughness={0.95} />
-          </mesh>
-        </group>
-      ))}
-      {[-23, 23].map((x) => (
-        <group key={`planter-${x}`} position={[x, 0, 11]}>
-          <mesh position={[0, 0.36, 0]} castShadow>
-            <cylinderGeometry args={[1.1, 1.25, 0.72, 10]} />
-            <meshStandardMaterial color="#8f6749" roughness={0.9} />
-          </mesh>
-          {[-0.45, 0, 0.45].map((dx, i) => (
-            <mesh
-              key={dx}
-              position={[dx, 0.82 + (i % 2) * 0.12, 0]}
-              rotation={[0, i * 1.3, -0.45 + i * 0.4]}
-            >
-              <coneGeometry args={[0.32, 0.88, 7]} />
-              <meshStandardMaterial
-                color={i % 2 ? "#68794e" : "#768358"}
-                roughness={0.95}
-              />
-            </mesh>
-          ))}
-        </group>
-      ))}
-    </group>
-  );
-}
-
 function Dust() {
   const points = useMemo(() => {
     const geometry = new BufferGeometry();
@@ -434,8 +252,8 @@ function Dust() {
 function EnvironmentLights() {
   return (
     <group>
-      <hemisphereLight args={["#d7c8a5", "#4c4031", 1.1]} />
-      <ambientLight intensity={0.43} color="#fff0d6" />
+      <hemisphereLight args={["#e3d9c8", "#4c4031", 1.1]} />
+      <ambientLight intensity={0.43} color="#fff3df" />
       <directionalLight
         position={[-28, 32, 18]}
         intensity={1.8}
@@ -477,15 +295,6 @@ function EnvironmentLights() {
           />
         )),
       )}
-      <mesh position={[0, 7.1, -25]}>
-        <boxGeometry args={[9, 0.12, 6]} />
-        <meshStandardMaterial
-          color="#ffe4aa"
-          emissive="#d6ad64"
-          emissiveIntensity={0.32}
-          roughness={0.3}
-        />
-      </mesh>
     </group>
   );
 }
@@ -495,12 +304,13 @@ export default function MuseumWorld() {
   const currentRoom = useGameStore((state) => state.currentRoom);
   return (
     <>
-      <color attach="background" args={["#9b927f"]} />
-      <fog attach="fog" args={["#a99d83", 42, 150]} />
+      <color attach="background" args={["#aaa18f"]} />
+      <fog attach="fog" args={["#b7ab94", 42, 150]} />
       <EnvironmentLights />
-      <Floor />
-      <Walls />
-      <CounterCourtyard />
+      <MuseumCollision />
+      <Suspense fallback={null}>
+        <MuseumArchitecture />
+      </Suspense>
       <TicketCounterMesh />
       <EntranceGate />
       <RoomPlaque title="CENTRAL ATRIUM" position={[0, 4.9, -11.5]} />
