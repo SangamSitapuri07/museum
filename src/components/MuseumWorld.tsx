@@ -4,7 +4,8 @@ import { useFrame } from "@react-three/fiber";
 import { CuboidCollider, RigidBody } from "@react-three/rapier";
 import { BufferGeometry, Float32BufferAttribute, Group } from "three";
 import { ARTIFACTS, GALLERY_SECTIONS, type ArtifactData } from "../data";
-import { useMuseumStore } from "../store";
+import { roomAtPosition } from "../museumMap";
+import { useGameStore, useMuseumStore } from "../store";
 import EntranceGate from "./EntranceGate";
 import OptionalArtifactModel from "./OptionalArtifactModel";
 import TicketCounterMesh from "./TicketCounterMesh";
@@ -272,10 +273,14 @@ function RoomPlaque({
 function Pedestal({
   artifact,
   near,
+  currentRoom,
 }: {
   artifact: ArtifactData;
   near: boolean;
+  currentRoom: string;
 }) {
+  const artifactRoom = roomAtPosition(artifact.position[0], artifact.position[2]);
+  const shouldLoadSourceModel = near || currentRoom === artifactRoom;
   const artifactRef = useRef<Group>(null);
   useFrame((state, delta) => {
     if (!artifactRef.current) return;
@@ -317,8 +322,11 @@ function Pedestal({
         />
       </mesh>
       <group ref={artifactRef} position={[0, 0.99, 0]}>
-        {/* Keep the walk-through lightweight; the full Drive GLB loads on inspection. */}
-        <OptionalArtifactModel artifact={artifact} useSourceModel={false} />
+        {/* Stream source GLBs for the active room and nearby exhibits; retain fallbacks elsewhere. */}
+        <OptionalArtifactModel
+          artifact={artifact}
+          useSourceModel={shouldLoadSourceModel}
+        />
       </group>
       <Html transform position={[0, 1.22, 0.64]} distanceFactor={8} center>
         <div className="artifact-world-label">
@@ -484,6 +492,7 @@ function EnvironmentLights() {
 
 export default function MuseumWorld() {
   const nearArtifact = useMuseumStore((state) => state.nearArtifact);
+  const currentRoom = useGameStore((state) => state.currentRoom);
   return (
     <>
       <color attach="background" args={["#9b927f"]} />
@@ -521,6 +530,7 @@ export default function MuseumWorld() {
           key={artifact.id}
           artifact={artifact}
           near={nearArtifact?.id === artifact.id}
+          currentRoom={currentRoom}
         />
       ))}
       <Dust />

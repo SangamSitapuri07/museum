@@ -2,7 +2,7 @@
 
 This project keeps 22 bundled GLB files under `public/models/drive/` for the interactive **3D model archive**. Two Drive duplicate pairs are retained with their original filenames. The `mother-goddess-figurine-harappan-civilization` Drive folder contains a 58.4 MB GLB, byte-identical to the model in the 83.8 MB (about 80 MiB) ZIP. That AI-generated reconstruction was optimized to a 5.04 MB GLB and is now used in the female-figurine exhibit. The separate 110,253,448-byte standalone Drive copy remains listed as pending because it exceeds the connector's 100 MiB limit.
 
-Museum exhibit panels load the mapped Drive models when an object is opened; the walk-through pedestals continue to use the lightweight procedural meshes so that the existing navigation and wall-collision behavior is not burdened by large source models.
+In the 3D walk-through, mapped source GLBs are streamed for the visitor's current gallery and nearby pedestals; other pedestals keep their lightweight procedural fallbacks. Opening an object's detail panel also loads its mapped source model. This limits simultaneous downloads while making the actual downloaded assets visible in the walk-through.
 
 ## Rights and attribution
 
